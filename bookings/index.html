@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){}}</script>
+<script>var EMBED=window.top!==window.self&&/[?&]embed=1/.test(location.search);if(window.top!==window.self&&!EMBED){try{window.top.location.replace(location.href)}catch(e){}}if(EMBED)document.documentElement.classList.add("embed");</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../bgb-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../bgb-192.png"><meta name="theme-color" content="#2f7a55">
 <title>BGB Bookings</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap">
@@ -42,6 +42,7 @@ input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid 
 .tops h4{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tops .r{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 #rng{padding:5px 8px}
+.embed .top a{display:none}.embed .w{padding-top:12px}
 </style></head><body>
 <div class="w">
 <div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="../bgb-icon.svg" alt="" width="32" height="32" style="border-radius:8px">BGB Bookings</h1><a href="../site/">← Client site</a></div>
@@ -90,6 +91,7 @@ const fmt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Europe/Vienna",weekda
 
 async function boot(){if(!db)return;let session=null;try{({data:{session}}=await Promise.race([db.auth.getSession(),new Promise((_,r)=>setTimeout(()=>r(0),6000))]))}catch(e){}$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;if(session){load();notifState();traffic()}}
 if(db)db.auth.onAuthStateChange(()=>boot());
+window.addEventListener("storage",e=>{if(e.key&&e.key.indexOf("sb-")===0)location.reload()});
 
 $("lf").onsubmit=async e=>{e.preventDefault();$("lm").textContent="Signing in…";
  const {error}=await db.auth.signInWithPassword({email:$("le").value,password:$("lp").value});
@@ -98,7 +100,10 @@ $("su").onclick=async()=>{if(!$("lf").reportValidity())return;$("lm").textConten
  const {error}=await db.auth.signUp({email:$("le").value,password:$("lp").value,options:{emailRedirectTo:location.href}});
  $("lm").textContent=error?error.message:"Check your inbox and open the confirmation link. If it opens a page that doesn't load, that's fine: your account is confirmed. Come back here and sign in."};
 $("gg").onclick=async()=>{$("lm").textContent="Opening Google…";
- const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+ let top=null;try{top=EMBED&&window.top.location.href}catch(e){}
+ const back=top?top.split(/[?#]/)[0]+"?biz=book":location.origin+location.pathname;
+ const {data,error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:back,skipBrowserRedirect:!!top}});
+ if(top&&data&&data.url){window.top.location.href=data.url;return}
  if(error)$("lm").textContent=/not enabled|provider/i.test(error.message)?"Google sign-in isn't switched on in Supabase yet.":error.message};
 $("lo").onclick=()=>db.auth.signOut();
 $("rf").onclick=load;$("flt").onchange=load;
@@ -140,7 +145,7 @@ async function traffic(){const days=+$("rng").value,since=new Date(Date.now()-da
   db.from("bookings").select("created_at").gte("created_at",since.toISOString())]);
  if(v.error){$("traffic").hidden=true;return}
  const key=d=>d.toLocaleDateString("en-CA",{timeZone:"Europe/Vienna"});const ds=[];for(let i=days-1;i>=0;i--){ds.push(key(new Date(Date.now()-i*864e5)))}
- const vc=Object.fromEntries(ds.map(d=>[d,0])),bc={...vc};v.data.forEach(r=>{const k=key(new Date(r.at));if(k in vc)vc[k]++});(b.data||[]).forEach(r=>{const k=key(new Date(r.created_at));if(k in bc)bc[k]++});
+ const vc=Object.fromEntries(ds.map(d=>[d,0])),bc={...vc};v.data=v.data.filter(r=>r.page!=="keepalive");v.data.forEach(r=>{const k=key(new Date(r.at));if(k in vc)vc[k]++});(b.data||[]).forEach(r=>{const k=key(new Date(r.created_at));if(k in bc)bc[k]++});
  const tv=v.data.length,tb=(b.data||[]).length,mob=v.data.filter(r=>r.device==="mobile").length;
  $("tk").innerHTML=`<div><b>${tv}</b><span>Visits</span></div><div><b>${tb}</b><span>Bookings</span></div><div><b>${tv?(tb/tv*100).toFixed(1):0}%</b><span>Visit → booking</span></div><div><b>${tv?Math.round(mob/tv*100):0}%</b><span>On mobile</span></div>`;
  const W=600,H=180,L=30,B=22,T=10,max=Math.max(4,...Object.values(vc)),step=(W-L)/ds.length,y=n=>H-B-(H-B-T)*n/max;
