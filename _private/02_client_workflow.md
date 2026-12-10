@@ -1,4 +1,4 @@
-# BGB Health — Personalised client workflow
+# RGB Health — Personalised client workflow
 
 *Internal working document. Version 1, November 2026.*
 *Companion to `01_guidelines_review.md` (the evidence) — this file is the process.*

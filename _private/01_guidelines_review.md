@@ -1,4 +1,4 @@
-# BGB Health — Evidence review: training and nutrition guidelines by client goal
+# RGB Health — Evidence review: training and nutrition guidelines by client goal
 
 *Internal working document. Version 1, November 2026. Prepared for Basílio Gonçalves and Gwen Bachner.*
 *Not for publication. Review once a year or when a major position stand changes.*
@@ -9,7 +9,7 @@
 
 Each section gives (1) the current consensus recommendation, (2) the numbers we use as default starting points, and (3) the main source. Defaults are **starting points to individualise**, not prescriptions. Section 9 lists when a client must be referred instead of coached.
 
-**Scope of practice (Austria).** BGB Health advises **healthy adults** on prevention, performance and body composition. Nutrition therapy for diseases (diabetes, kidney disease, eating disorders, food allergies requiring a therapeutic diet, etc.) is reserved for *Diätolog:innen*, and treatment of injuries or pathology for physiotherapists and physicians. Every recommendation below assumes the client has passed pre-participation screening (see the workflow document, step 2).
+**Scope of practice (Austria).** RGB Health advises **healthy adults** on prevention, performance and body composition. Nutrition therapy for diseases (diabetes, kidney disease, eating disorders, food allergies requiring a therapeutic diet, etc.) is reserved for *Diätolog:innen*, and treatment of injuries or pathology for physiotherapists and physicians. Every recommendation below assumes the client has passed pre-participation screening (see the workflow document, step 2).
 
 ---
 

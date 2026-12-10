@@ -1,4 +1,4 @@
-# _private — internal BGB Health documents
+# _private — internal RGB Health documents
 
 Working documents for Basílio and Gwen. Not linked from the website and not published by GitHub Pages (Jekyll skips folders that start with `_`).
 
