@@ -22,9 +22,10 @@ input:not([type=checkbox]),select{font:400 16px var(--f);color:var(--fg);backgro
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .msg{font-size:15px;color:var(--muted);min-height:1.2em;margin:0 0 10px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}.tabs button{--k:var(--fg);font:650 16px/1.2 var(--f);background:none;color:var(--fg);border:2px solid var(--k);border-radius:99px;padding:11px 8px;cursor:pointer}
+.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.tms button,#wd button{font:650 16px/1.2 var(--f);border:2px solid #3a3e49;background:none;color:var(--fg);border-radius:99px;padding:11px 6px;cursor:pointer}#wd button{padding:10px 13px}.tms [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#0c0d11}#wd [aria-pressed=true],#who [aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}.hl{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.hl li{border:1.5px solid #ffb35c;color:#ffb35c;border-radius:14px;padding:3px 11px;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:22px}.tabs button{--k:var(--fg);font:650 16px/1.2 var(--f);background:none;color:var(--fg);border:2px solid var(--k);border-radius:99px;padding:11px 8px;cursor:pointer}
 .tabs button:nth-child(1){--k:var(--r)}.tabs button:nth-child(2){--k:var(--g)}.tabs button:nth-child(3){--k:var(--b)}.tabs button[aria-selected=true]{background:var(--k);color:#0c0d11}
-@media(max-width:600px){.tabs{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.tabs{grid-template-columns:1fr 1fr}}
 .list{display:grid;gap:12px}
 .bk{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:7px}
 .bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.bk .when{font-weight:720;font-size:19px;font-variant-numeric:tabular-nums}
@@ -57,12 +58,15 @@ input:not([type=checkbox]),select{font:400 16px var(--f);color:var(--fg);backgro
 </div>
 
 <div id="app" hidden>
- <div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="book">Bookings</button><button role="tab" data-tab="req">Requests</button><button role="tab" data-tab="sug">Suggestions</button><button role="tab" data-tab="tra">Traffic</button></div>
+ <div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="book">Bookings</button><button role="tab" data-tab="req">Requests</button><button role="tab" data-tab="sug">Suggestions</button><button role="tab" data-tab="av">Availability</button><button role="tab" data-tab="tra">Traffic</button></div>
  <p class="msg" id="am" role="status"></p>
  <section id="p-book"><div class="bar"><select id="flt" aria-label="Show"><option value="up">Upcoming</option><option value="all">All</option><option value="cancelled">Cancelled</option></select><button class="btn small ghost" id="rf">Refresh</button></div><div class="list" id="list"></div></section>
- <section id="p-req" hidden><p class="msg">Sport-specific assessments people asked for.</p><div class="list" id="reqs"></div></section>
+ <section id="p-req" hidden><p class="msg">Questionnaires and sport-specific requests. Health answers are private: delete them when you no longer need them.</p><div class="list" id="reqs"></div></section>
  <section id="p-sug" hidden><p class="msg">Written by people testing the app. Tick the ones you want, copy them and paste them into the chat with Claude.</p>
   <div class="bar"><select id="sf" aria-label="Show suggestions"><option value="new">Open</option><option value="done">Done</option></select><button class="btn small ghost" id="sall">Select all</button><button class="btn small" id="scp" disabled>Copy</button><button class="btn small ghost" id="sdn" disabled>Mark as done</button></div><div class="list" id="sugs"></div></section>
+ <section id="p-av" hidden><p class="msg">Weekly times in Vienna time. Clients only see consultations whose expert is free then. Tap a time to turn it on or off; it saves by itself.</p>
+  <div class="bar" id="who"><button class="btn small ghost" data-p="basilio">Basílio</button><button class="btn small ghost" data-p="gwen">Gwen</button><button class="btn small ghost" data-p="rui">Rui</button></div>
+  <p class="msg" id="avn"></p><div class="bar" id="wd"></div><div class="tms" id="tms"></div></section>
  <section id="p-tra" hidden><div class="card" id="traffic">
   <div class="bar" style="justify-content:space-between"><h2 style="margin:0">Site traffic</h2><select id="rng" aria-label="Range"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></div>
   <div class="tk" id="tk"></div>
@@ -83,7 +87,7 @@ if(!db){setTimeout(()=>bootFail("Couldn't reach the bookings service. Check your
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Europe/Vienna",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 
-async function boot(){if(!db)return;let session=null;try{({data:{session}}=await Promise.race([db.auth.getSession(),new Promise((_,r)=>setTimeout(()=>r(0),6000))]))}catch(e){}$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;if(session){load();notifState();traffic()}}
+async function boot(){if(!db)return;let session=null;try{({data:{session}}=await Promise.race([db.auth.getSession(),new Promise((_,r)=>setTimeout(()=>r(0),6000))]))}catch(e){}$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;if(session){load();avail();notifState();traffic()}}
 if(db)db.auth.onAuthStateChange(()=>boot());
 window.addEventListener("storage",e=>{if(e.key&&e.key.indexOf("sb-")===0)location.reload()});
 
@@ -103,11 +107,26 @@ $("lo").onclick=()=>db.auth.signOut();
 $("rf").onclick=load;$("flt").onchange=load;
 
 // requests for a sport-specific assessment, sent from the end of the health assessment
-async function reqs(){const {data}=await db.from("contact_requests").select("*").eq("status","new").order("created_at",{ascending:false});
- count("req",(data||[]).length);$("reqs").innerHTML=!(data||[]).length?'<div class="empty">No open requests.</div>':data.map(r=>`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
-  <div class="who">${esc(r.name)} · <span style="user-select:all">${esc(r.email)}</span> · ${fmt(r.created_at)}</div>
-  ${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0"><button class="btn small" data-r="${r.id}">Answered</button></div></div>`).join("")}
-$("reqs").onclick=async e=>{const b=e.target.closest("[data-r]");if(!b)return;b.disabled=true;const {error}=await db.from("contact_requests").update({status:"done"}).eq("id",b.dataset.r);if(error)$("am").textContent="Couldn't update: "+error.message;reqs()};
+const HQ={heart:"Heart condition, high blood pressure or chest pain",faint:"Dizziness or fainting",pain:"Pain or an injury",cond:"Long-term condition or regular medication",preg:"Pregnant, or gave birth in the last 6 months",food:"Food allergy, intolerance or special diet",sleep:"Trouble sleeping most weeks"};
+async function reqs(){if($("reqs").querySelector("[data-sure]"))return;const [c,q]=await Promise.all([db.from("contact_requests").select("*").eq("status","new").order("created_at",{ascending:false}),db.from("intakes").select("*").order("created_at",{ascending:false}).limit(200)]);
+ const mail=e=>`<span style="user-select:all">${esc(e)}</span>`,L=[...(q.data||[]).map(r=>({t:r.created_at,n:r.status==="new",h:`<div class="bk"><div class="h"><span class="when">${esc(r.name)}</span><span class="pill ${r.status==="new"?"pending":"confirmed"}">${r.status==="new"?"questionnaire":"answered"}</span></div>
+  <div class="who">${mail(r.email)}${r.phone?" · "+mail(r.phone):""} · ${esc((r.lang||"").toUpperCase())} · ${fmt(r.created_at)}</div>${r.focus?`<div>About: ${esc(r.focus)}</div>`:""}${r.goal?`<div class="goal">${esc(r.goal)}</div>`:""}
+  ${r.health.some(k=>HQ[k])?`<ul class="hl">${r.health.filter(k=>HQ[k]).map(k=>`<li>${HQ[k]}</li>`).join("")}</ul>`:`<div class="who">Nothing ticked in the health questions</div>`}${r.health_note?`<div class="goal">${esc(r.health_note)}</div>`:""}
+  <div class="bar" style="margin:4px 0 0">${r.status==="new"?`<button class="btn small" data-q="${r.id}">Answered</button>`:""}<button class="btn small bad" data-del="${r.id}">Delete</button></div></div>`})),
+ ...(c.data||[]).map(r=>({t:r.created_at,n:true,h:`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
+  <div class="who">${esc(r.name)} · ${mail(r.email)} · ${fmt(r.created_at)}</div>${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0"><button class="btn small" data-r="${r.id}">Answered</button></div></div>`}))].sort((a,b)=>b.n-a.n||(a.t<b.t?1:-1));
+ count("req",L.filter(x=>x.n).length);$("reqs").innerHTML=L.length?L.map(x=>x.h).join(""):'<div class="empty">No requests yet.</div>'}
+$("reqs").onclick=async e=>{const b=e.target.closest("[data-r],[data-q],[data-del]");if(!b)return;const d=b.dataset;
+ if(d.del&&!d.sure){d.sure=1;b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent="Delete"}},4000);return}
+ b.disabled=true;delete d.sure;const {error}=d.del?await db.from("intakes").delete().eq("id",d.del):await db.from(d.q?"intakes":"contact_requests").update({status:"done"}).eq("id",d.q||d.r);$("am").textContent=error?"Couldn't save: "+error.message:"";reqs()};
+// weekly availability per person
+let AV=[],P="basilio",W=1;const WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],TM=[];for(let h=7;h<21;h++)for(const m of["00","30"])TM.push(String(h).padStart(2,"0")+":"+m);
+async function avail(){const {data,error}=await db.from("availability").select("*");if(error){$("avn").textContent="Couldn't load: "+error.message;return}AV=data;drawAv()}
+const has=(d,t)=>AV.some(a=>a.person===P&&a.weekday===d&&a.at.slice(0,5)===t);
+function drawAv(){document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===P));$("wd").innerHTML=WD.map((d,i)=>{const n=AV.filter(a=>a.person===P&&a.weekday===i+1).length;return`<button data-d="${i+1}" aria-pressed="${W===i+1}">${d}${n?" "+n:""}</button>`}).join("");
+ $("tms").innerHTML=TM.map(t=>`<button data-t="${t}" aria-pressed="${has(W,t)}">${t}</button>`).join("");$("avn").textContent=P==="rui"?"Rui has no consultation clients can book yet, so his times are not shown to them.":""}
+$("who").onclick=e=>{if(e.target.dataset.p){P=e.target.dataset.p;drawAv()}};$("wd").onclick=e=>{if(e.target.dataset.d){W=+e.target.dataset.d;drawAv()}};
+$("tms").onclick=async e=>{const b=e.target,t=b.dataset.t;if(!t)return;b.disabled=true;const row={person:P,weekday:W,at:t},on=has(W,t),{error}=on?await db.from("availability").delete().eq("person",P).eq("weekday",W).eq("at",t):await db.from("availability").insert(row);$("am").textContent=error?"Couldn't save: "+error.message:"";avail()};
 // tabs, with the number of open items
 const LAB={req:"Requests",sug:"Suggestions"};
 function count(k,n){document.querySelector(`[data-tab=${k}]`).textContent=LAB[k]+(n?` (${n})`:"")}
@@ -137,7 +156,7 @@ async function load(){reqs();sugs();$("am").textContent="Loading…";
  if(!data.length){const {data:ok}=await db.rpc("is_bgb_admin");
   $("list").innerHTML=`<div class="empty">${ok?"No bookings here yet. New ones appear as soon as a client books.":"This account isn't on the RGB Health admin list, so bookings stay hidden."}</div>`;return}
  $("list").innerHTML=data.map(b=>`<div class="bk"><div class="h"><span class="when">${fmt(b.start_at)}</span><span class="pill ${b.status}">${b.status}</span></div>
-  <div><b>${esc(NAMES[b.service_id]||b.service_id)}</b> · ${b.duration_min} min</div>
+  <div><b>${esc(NAMES[b.service_id]||b.service_id)}</b> · ${b.duration_min} min${b.staff?" · "+b.staff.map(x=>({basilio:"Basílio",gwen:"Gwen",rui:"Rui"}[x]||esc(x))).join(" and "):""}</div>
   <div class="who">${esc(b.name)} · <span style="user-select:all">${esc(b.email)}</span>${b.phone?` · <span style="user-select:all">${esc(b.phone)}</span>`:""}</div>
   ${b.focus?`<div>About: ${esc(b.focus)}</div>`:""}
   ${b.goal?`<div class="goal">${esc(b.goal)}</div>`:""}
@@ -160,7 +179,7 @@ $("nt").onclick=async()=>{try{
 setInterval(()=>{if(!$("app").hidden&&!document.hidden)load()},60000);
 boot();
 
-const PN={index:"Home",book:"Booking",team:"Team",basilio:"Basílio",gwen:"Gwen",check:"Assessment","check-done":"Assessment finished","v2-index":"Home (test period)","v2-check":"Assessment (test period)","v2-check-done":"Assessment finished (test period)","v2-book":"Booking (test period)","v2-team":"Team (test period)","old-index":"Old version: home","old-book":"Old version: booking","old-team":"Old version: team"};
+const PN={index:"Home",book:"Booking",pricing:"Pricing",team:"Team",basilio:"Basílio",gwen:"Gwen",check:"Assessment","check-done":"Assessment finished","v2-index":"Home (test period)","v2-check":"Assessment (test period)","v2-check-done":"Assessment finished (test period)","v2-book":"Booking (test period)","v2-team":"Team (test period)","old-index":"Old version: home","old-book":"Old version: booking","old-team":"Old version: team"};
 async function traffic(){const days=+$("rng").value,since=new Date(Date.now()-days*864e5);since.setHours(0,0,0,0);
  const [v,b]=await Promise.all([db.from("page_views").select("at,page,source,device").gte("at",since.toISOString()).limit(20000),
   db.from("bookings").select("created_at").gte("created_at",since.toISOString())]);

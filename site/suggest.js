@@ -9,7 +9,7 @@ function draft(v){try{if(v===undefined)return sessionStorage.getItem(K)||"";sess
 // which screen it is about: the page, and in the assessment also the step; never the answers
 function where(){var p=(location.pathname.split("/").pop()||"index.html").replace(".html","")||"index",a=document.getElementById("app"),m=a&&a.getAttribute("data-mode"),n=document.getElementById("num");
  if(p==="check"&&m)p+=" / "+m+(m==="quiz"&&n?" "+parseInt(n.textContent,10):"");
- if(p==="book")for(var i=1;i<5;i++){var s=document.getElementById("st"+i);if(s&&!s.hidden)p+=" / step "+i}return p.slice(0,60)}
+ if(p==="book")for(var i=1;i<7;i++){var s=document.getElementById("st"+i);if(s&&!s.hidden)p+=" / step "+i}return p.slice(0,60)}
 function open(){if(!d){d=document.createElement("dialog");d.id="sugdlg";d.setAttribute("aria-labelledby","sugh");
   d.innerHTML='<form><h2 id="sugh"></h2><p></p><textarea id="sugt" rows="5" required minlength="3" maxlength="1000" aria-labelledby="sugh"></textarea><p id="sugm" role="status"></p><button class="btn" type="submit"></button><button class="txt" type="button"></button></form>';
   var f=d.firstChild,t=f.querySelector("textarea"),m=f.querySelector("#sugm"),s=f.querySelector(".btn");f.querySelector("h2").textContent=S.h;f.querySelector("p").textContent=S.p;s.textContent=S.s;f.querySelector(".txt").textContent=S.x;
