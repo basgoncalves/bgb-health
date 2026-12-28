@@ -138,3 +138,5 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 @media(max-width:400px){header .w{gap:8px 4px}.logo{font-size:15px;gap:6px}.logo img{width:31px;height:27px}#shareapp{width:28px;margin-left:0}.topnav{gap:9px;font-size:14px}.langsel{font-size:14px}}
 
 #where{padding:34px 0 10px}#where h2{font-size:27px}#where p{color:var(--soft);margin:8px 0 18px}#map canvas{display:block;width:min(100%,400px);height:auto;margin:0 auto}
+
+#me.tap{pointer-events:auto;cursor:pointer;border-radius:16px;transition:opacity .4s}#me.gone{opacity:.16}

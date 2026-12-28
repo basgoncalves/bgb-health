@@ -430,6 +430,7 @@ window.RGB_TEXT={
   "sending": "Sending…",
   "sent": "Sent. We'll reply by email.",
   "senterr": "That didn't send. Check your connection and try again.",
+  "noyou": "Without yourself, we are just an app!",
   "wh": "Where you are now",
   "wp": "The closer you are to a circle, the stronger that area is."
  },
@@ -863,6 +864,7 @@ window.RGB_TEXT={
   "sending": "A enviar…",
   "sent": "Enviado. Respondemos por email.",
   "senterr": "Não foi enviado. Verifique a ligação e tente de novo.",
+  "noyou": "Sem ti, somos só uma app!",
   "wh": "Onde está agora",
   "wp": "Quanto mais perto de um círculo, mais forte está essa área."
  },
@@ -1296,6 +1298,7 @@ window.RGB_TEXT={
   "sending": "Wird gesendet…",
   "sent": "Gesendet. Wir antworten per E-Mail.",
   "senterr": "Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+  "noyou": "Ohne dich sind wir nur eine App!",
   "wh": "Wo Sie gerade stehen",
   "wp": "Je näher an einem Kreis, desto stärker ist dieser Bereich."
  }
