@@ -683,7 +683,7 @@ window.RGB_TEXT={
    "estuda o movimento"
   ],
   "whol": "Conheça-nos",
-  "h1": "Dormir, Comer, Mexer, Repetir!",
+  "h1": "Comer, Dormir, Mexer, Repetir!",
   "sub": "Um plano feito por três cientistas. Toque numa luz para ver o que acontece sem ela.",
   "book": "Marcar a primeira sessão",
   "chk": "Fazer a avaliação de saúde",

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="66 11 260 260"><rect x="66" y="11" width="260" height="260" fill="#0c0d11"/><g transform="translate(-266,-8) scale(1.6)">
+<!-- platypus, blue: movement -->
+<polygon points="285,152 234,99 234,70 258,54 285,80" fill="#2f6bff"/>
+<polygon points="234,70 258,54 285,80 250,86" fill="#6f9bff"/>
+<polygon points="242,90 216,85 216,101 242,105" fill="#a9c2ff"/>
+<circle cx="253" cy="78" r="4" fill="#0c0d11"/>
+<!-- hummingbird, green: nutrition -->
+<polygon points="285,152 336,99 336,70 312,54 285,80" fill="#00c566"/>
+<polygon points="336,70 312,54 285,80 320,86" fill="#4fe39a"/>
+<polygon points="329,84 362,76 331,95" fill="#c9f26b"/>
+<polygon points="308,57 320,33 331,66" fill="#a5f5cb"/>
+<circle cx="317" cy="77" r="4" fill="#0c0d11"/>
+<!-- dog, red: sleep -->
+<polygon points="269,90 301,90 311,112 285,152 259,112" fill="#ff3b30"/>
+<polygon points="285,90 301,90 311,112 285,152" fill="#e02b22"/>
+<polygon points="271,86 250,96 254,124 267,110" fill="#a3140e"/>
+<polygon points="299,86 320,96 316,124 303,110" fill="#a3140e"/>
+<polygon points="285,108 298,128 285,149 272,128" fill="#ffc2bb"/>
+<polygon points="277,122 293,122 285,132" fill="#0c0d11"/>
+<circle cx="275" cy="106" r="3.6" fill="#0c0d11"/><circle cx="295" cy="106" r="3.6" fill="#0c0d11"/>
+</g></svg>
