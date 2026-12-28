@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>var EMBED=window.top!==window.self&&/[?&]embed=1/.test(location.search);if(window.top!==window.self&&!EMBED){try{window.top.location.replace(location.href)}catch(e){}}if(EMBED)document.documentElement.classList.add("embed");</script>
-<link rel="manifest" href="manifest.webmanifest?v=722eb7e0"><link rel="icon" href="../rgb-icon.svg?v=9ed114d4" type="image/svg+xml"><link rel="icon" href="../rgb-192.png?v=1a403a0d" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../rgb-192.png?v=1a403a0d"><meta name="apple-mobile-web-app-title" content="RGB Bookings"><meta name="theme-color" content="#0c0d11">
+<link rel="manifest" href="manifest.webmanifest?v=722eb7e0"><link rel="icon" href="../rgb-icon.svg?v=9ed114d4" type="image/svg+xml"><link rel="icon" href="../rgb-192.png?v=1a403a0d" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../rgb-192.png?v=1a403a0d"><meta name="apple-mobile-web-app-title" content="RGB Bookings"><meta name="google" content="nopagereadaloud"><meta name="theme-color" content="#0c0d11">
 <title>RGB Bookings</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -82,13 +82,18 @@ const VAPID="BCt0Yr_RlL0CW0UgD30q2Z3llFrZumUyMfGBOK-zO7-F2zAkp1EN2L-Q-fqoXmvXG6T
 const NAMES={init:"Initial assessment",train:"Training consultation",nutri:"Nutrition consultation",gait:"Running video analysis",coach:"Coaching package",chk:"Follow-up call"};
 let db=null;
 function bootFail(m){const b=document.getElementById("boot");b.textContent=m;b.hidden=false;document.getElementById("login").hidden=false;}
-try{db=supabase.createClient(SB,KEY)}catch(e){}
+// tabs of this site take turns signing in; a tab that Android froze must not block the others, so wait 2.5 s at most
+function tabLock(name,_t,fn){if(!navigator.locks)return fn();const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);let on=false;
+ return navigator.locks.request(name,{signal:c.signal},()=>{on=true;clearTimeout(t);return fn()}).catch(e=>{if(on)throw e;return fn()})}
+try{db=supabase.createClient(SB,KEY,{auth:{flowType:"pkce",lock:tabLock}})}catch(e){}
 if(!db){setTimeout(()=>bootFail("Couldn't reach the bookings service. Check your connection and reload the page."),0)}const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Europe/Vienna",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 
-async function boot(){if(!db)return;let session=null;try{({data:{session}}=await Promise.race([db.auth.getSession(),new Promise((_,r)=>setTimeout(()=>r(0),6000))]))}catch(e){}$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;if(session){load();avail();notifState();traffic()}}
-if(db)db.auth.onAuthStateChange(()=>boot());
+// never wait for the sign-in library inside its own callback: that would lock it
+let who=null;
+function boot(session){$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;const id=session?session.user.id:null;if(id&&id!==who){load();avail();notifState();traffic()}who=id;if(id)$("lm").textContent=""}
+if(db){let seen=false;db.auth.onAuthStateChange((_e,s)=>{seen=true;setTimeout(()=>boot(s),0)});setTimeout(()=>{if(!seen)boot(null)},9000)}
 window.addEventListener("storage",e=>{if(e.key&&e.key.indexOf("sb-")===0)location.reload()});
 
 $("lf").onsubmit=async e=>{e.preventDefault();$("lm").textContent="Signing in…";
@@ -177,7 +182,6 @@ $("nt").onclick=async()=>{try{
  $("am").textContent=error?"Couldn't save this device: "+error.message:"This device will now get a notification for every new booking.";notifState()}
  catch(e){$("am").textContent="Couldn't turn on notifications here. Open this page on its own (not inside Perry's tab) and try again."}};
 setInterval(()=>{if(!$("app").hidden&&!document.hidden)load()},60000);
-boot();
 
 const PN={index:"Home",book:"Booking",pricing:"Pricing",team:"Team",basilio:"Basílio",gwen:"Gwen",check:"Assessment","check-done":"Assessment finished","v2-index":"Home (test period)","v2-check":"Assessment (test period)","v2-check-done":"Assessment finished (test period)","v2-book":"Booking (test period)","v2-team":"Team (test period)","old-index":"Old version: home","old-book":"Old version: booking","old-team":"Old version: team"};
 async function traffic(){const days=+$("rng").value,since=new Date(Date.now()-days*864e5);since.setHours(0,0,0,0);
