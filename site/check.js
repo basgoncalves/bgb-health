@@ -78,8 +78,15 @@ function result(){var s=sum(saved.a),c=mix(s),css="rgb("+c+")",u=$("areas");lit(
   var t=el("p");t.appendChild(el("small","",S.next));t.appendChild(document.createTextNode(a.tip));li.appendChild(t);if(k<2){var x=rng(k),h2=el("div","rng"),r1=el("p","rv");r1.appendChild(el("span","",x.title));r1.appendChild(el("b","",x.val));h2.appendChild(r1);h2.appendChild(scale(x.r,x.u));h2.appendChild(el("p","ref",x.ref));li.appendChild(h2)}u.appendChild(li)});
  var sr=$("srcs");sr.textContent=S.srct+": ";srcs().forEach(function(x,k,all){sr.appendChild(document.createTextNode(x[0]+", "));var a=el("a","",x[1]);a.href=x[2];a.target="_blank";a.rel="noopener";sr.appendChild(a);sr.appendChild(document.createTextNode(k<all.length-1?"; ":""))});
  $("camres").hidden=!saved.cam;if(saved.cam){var g=$("nums");g.textContent="";nums().forEach(function(n,k){var d=el("div"),R=REF[k];d.appendChild(el("h3","",n[0]));var v=el("p","val",n[1]);v.appendChild(el("span",n[2]==="°"?"deg":"",n[2]));d.appendChild(v);d.appendChild(el("p","",n[3]));d.appendChild(scale(R,n[5]));d.appendChild(el("p","ref",n[4]));g.appendChild(d)})}
+ $("bs").href=bsLink();$("bsc").textContent=S.bsc;$("bsl").hidden=true;
  var mp=$("map"),pic=map(900);pic.setAttribute("role","img");pic.setAttribute("aria-label",S.wh+". "+lead(s));mp.textContent="";mp.appendChild(pic);
  mode("result","rh");setTimeout(function(){st.classList.add("one")},60)}
+// hand the result to a profile in BioScout: it travels in the part of the link after #, which is not sent to any server.
+// read there by src/rgbimport.js (v 1)
+function bsLink(){var s=sum(saved.a),c=saved.cam,o={v:1,t:saved.t,h:$("rh").textContent,p:$("rp").textContent,s:s,k:areas().map(function(a){return[a.said,a.good,a.tip]}),r:[0,1].map(function(k){var x=rng(k);return[x.title,x.val,x.ref]}),m:c?{n:c.n,depth:c.depth,load:c.load,power:c.power}:null},b="";
+ new TextEncoder().encode(JSON.stringify(o)).forEach(function(x){b+=String.fromCharCode(x)});
+ return new URL("../../bioscout-web/",location.href).href+"#rgb="+btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+$("bsc").onclick=async function(){var u=$("bs").href,l=$("bsl");try{await navigator.clipboard.writeText(u);this.textContent=S.bsd}catch(e){l.textContent=S.bse+" "+u;l.hidden=false;getSelection().selectAllChildren(l)}};
 // camera check
 var stream=null,run=0;
 function stop(){run++;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$("v").srcObject=null}
