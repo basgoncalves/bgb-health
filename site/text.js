@@ -259,18 +259,18 @@ window.RGB_TEXT={
   "how": "3 easy steps",
   "s": [
    [
-    "Take the health assessment",
+    "Health assessment",
     "Ten quick questions on sleep, nutrition and movement. It takes 2 minutes and ends with a report you can keep.",
     "Start assessment"
    ],
    [
-    "Make it yours and track your goals",
+    "Personalise your goals",
     "Pick one thing from your report to work on. Set your goals and follow your training in the BioScout app.",
-    "Track your goals",
+    "Get your tracking app",
     "Try the movement tools"
    ],
    [
-    "Book a consultation when you want help",
+    "Consult an expert",
     "Tell us what you need and pick a time for a video call with us.",
     "Book a consultation"
    ]
@@ -693,18 +693,18 @@ window.RGB_TEXT={
   "how": "3 passos simples",
   "s": [
    [
-    "Faça a avaliação de saúde",
+    "Avaliação de saúde",
     "Dez perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório para guardar.",
     "Começar a avaliação"
    ],
    [
-    "Adapte-a a si e acompanhe os seus objetivos",
+    "Personalize os seus objetivos",
     "Escolha no relatório uma coisa para trabalhar. Defina os seus objetivos e siga o treino na aplicação BioScout.",
-    "Acompanhar os objetivos",
+    "Obter a app de acompanhamento",
     "Experimentar as ferramentas de movimento"
    ],
    [
-    "Marque uma consulta quando quiser ajuda",
+    "Consulte um especialista",
     "Diga-nos do que precisa e escolha uma hora para uma videochamada connosco.",
     "Marcar uma consulta"
    ]
@@ -1127,18 +1127,18 @@ window.RGB_TEXT={
   "how": "3 einfache Schritte",
   "s": [
    [
-    "Machen Sie den Gesundheitscheck",
+    "Gesundheitscheck",
     "Zehn kurze Fragen zu Schlaf, Ernährung und Bewegung. Das dauert 2 Minuten und endet mit einem Bericht zum Behalten.",
     "Check starten"
    ],
    [
-    "Anpassen und Ziele verfolgen",
+    "Ihre Ziele anpassen",
     "Wählen Sie aus dem Bericht eine Sache, an der Sie arbeiten möchten. Ziele und Training verfolgen Sie in der App BioScout.",
-    "Ziele verfolgen",
+    "Tracking-App holen",
     "Bewegungstools ausprobieren"
    ],
    [
-    "Beratung buchen, wenn Sie Hilfe möchten",
+    "Fachleute fragen",
     "Sagen Sie uns, was Sie brauchen, und wählen Sie eine Zeit für ein Videogespräch mit uns.",
     "Beratung buchen"
    ]
