@@ -85,6 +85,11 @@ function bootFail(m){const b=document.getElementById("boot");b.textContent=m;b.h
 // tabs of this site take turns signing in; a tab that Android froze must not block the others, so wait 2.5 s at most
 function tabLock(name,_t,fn){if(!navigator.locks)return fn();const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);let on=false;
  return navigator.locks.request(name,{signal:c.signal},()=>{on=true;clearTimeout(t);return fn()}).catch(e=>{if(on)throw e;return fn()})}
+// an address left over from an earlier attempt must not touch the shared sign-in: only the tab that started signing in may finish it
+function cleanUrl(){let mine=false;try{mine=sessionStorage.getItem("rgb_oauth")==="1";sessionStorage.removeItem("rgb_oauth")}catch(e){}
+ const u=new URL(location.href);let hit=false;if(/(^#|&)(access_token|error_description)=/.test(u.hash)){u.hash="";hit=true}
+ if(!mine&&u.searchParams.has("code")){u.searchParams.delete("code");hit=true}if(hit)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
+cleanUrl();
 try{db=supabase.createClient(SB,KEY,{auth:{flowType:"pkce",lock:tabLock}})}catch(e){}
 if(!db){setTimeout(()=>bootFail("Couldn't reach the bookings service. Check your connection and reload the page."),0)}const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -94,7 +99,8 @@ const fmt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Europe/Vienna",weekda
 let who=null;
 function boot(session){$("boot").hidden=true;$("login").hidden=!!session;$("app").hidden=!session;const id=session?session.user.id:null;if(id&&id!==who){load();avail();notifState();traffic()}who=id;if(id)$("lm").textContent=""}
 if(db){let seen=false;db.auth.onAuthStateChange((_e,s)=>{seen=true;setTimeout(()=>boot(s),0)});setTimeout(()=>{if(!seen)boot(null)},9000)}
-window.addEventListener("storage",e=>{if(e.key&&e.key.indexOf("sb-")===0)location.reload()});
+// signed in or out in another tab, or in Perry around this page: follow it without reloading
+let sync=0;window.addEventListener("storage",e=>{if(!db||e.key!=="sb-gfzqvaumziuiwfrwhhes-auth-token")return;clearTimeout(sync);sync=setTimeout(async()=>{const {data}=await db.auth.getSession();boot(data.session)},400)});
 
 $("lf").onsubmit=async e=>{e.preventDefault();$("lm").textContent="Signing in…";
  const {error}=await db.auth.signInWithPassword({email:$("le").value,password:$("lp").value});
@@ -105,6 +111,7 @@ $("su").onclick=async()=>{if(!$("lf").reportValidity())return;$("lm").textConten
 $("gg").onclick=async()=>{$("lm").textContent="Opening Google…";
  let top=null;try{top=EMBED&&window.top.location.href}catch(e){}
  const back=top?top.split(/[?#]/)[0]+"?biz=book":location.origin+location.pathname;
+ try{sessionStorage.setItem("rgb_oauth","1")}catch(e){}
  const {data,error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:back,skipBrowserRedirect:!!top}});
  if(top&&data&&data.url){window.top.location.href=data.url;return}
  if(error)$("lm").textContent=/not enabled|provider/i.test(error.message)?"Google sign-in isn't switched on in Supabase yet.":error.message};
