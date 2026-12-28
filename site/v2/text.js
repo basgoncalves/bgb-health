@@ -3,12 +3,12 @@ window.RGB_TEXT={
  "en": {
   "n": [
    "Sleep",
-   "Food",
+   "Nutrition",
    "Movement"
   ],
   "lc": [
    "sleep",
-   "food",
+   "nutrition",
    "movement"
   ],
   "off": {
@@ -63,64 +63,64 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "How much do you move fast enough to breathe harder?",
+    "How much do you walk on a normal day?",
+    [
+     "Less than 15 minutes",
+     0
+    ],
+    [
+     "15 to 30 minutes",
+     1
+    ],
+    [
+     "30 to 60 minutes",
+     2
+    ],
+    [
+     "More than an hour",
+     3
+    ]
+   ],
+   [
+    "Do you always get up at the same time?",
+    [
+     "Mostly yes",
+     3
+    ],
+    [
+     "Only during the week",
+     2
+    ],
     [
      "Almost never",
-     0
-    ],
-    [
-     "About an hour a week",
      1
     ],
     [
-     "About two hours a week",
+     "I don't have a routine",
+     0
+    ]
+   ],
+   [
+    "How often do you eat meat, fish, eggs or beans?",
+    [
+     "Rarely",
+     0
+    ],
+    [
+     "A few times a week",
+     1
+    ],
+    [
+     "Once a day",
      2
     ],
     [
-     "Two and a half hours or more",
+     "Twice a day or more",
      3
     ]
    ],
    [
-    "Do you get up at the same time, weekends too?",
-    [
-     "Never the same",
-     0
-    ],
-    [
-     "Only on work days",
-     1
-    ],
-    [
-     "Within an hour or so",
-     2
-    ],
-    [
-     "Yes, nearly always",
-     3
-    ]
-   ],
-   [
-    "How many of your meals have a good source of protein?",
-    [
-     "Hardly any",
-     0
-    ],
-    [
-     "One a day",
-     1
-    ],
-    [
-     "Two a day",
-     2
-    ],
-    [
-     "Every main meal",
-     3
-    ]
-   ],
-   [
-    "How often do you do something that makes you stronger?",
+    "How often do you lift weights?",
     [
      "Never",
      0
@@ -158,7 +158,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "How often do you eat wholegrains, beans or lentils?",
+    "How often do you eat wholegrain bread, oats or brown rice?",
     [
      "Hardly ever",
      0
@@ -177,22 +177,22 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "How long do you sit without getting up?",
+    "What is your work mostly like?",
     [
-     "Three hours or more",
-     0
-    ],
-    [
-     "About two hours",
+     "Sitting",
      1
     ],
     [
-     "About an hour",
+     "Standing",
      2
     ],
     [
-     "I'm up all the time",
+     "Light physical work",
      3
+    ],
+    [
+     "Heavy physical work",
+     2
     ]
    ]
   ],
@@ -248,14 +248,14 @@ window.RGB_TEXT={
   "whoh": "Who's behind the lights",
   "who": [
    "studies sleep",
-   "studies food",
+   "studies nutrition",
    "studies movement"
   ],
   "whol": "Meet the three of us",
-  "h1": "Sleep, eat and move better.",
+  "h1": "Sleep, Eat, Move, Repeat!",
   "sub": "One plan from three scientists. Tap a light to see what happens without it.",
   "book": "Book the first session",
-  "chk": "Take the 2-minute assessment",
+  "chk": "Take the health assessment",
   "how": "How it works",
   "s": [
    [
@@ -265,25 +265,26 @@ window.RGB_TEXT={
    ],
    [
     "Complete our health assessment",
-    "Nine quick taps on movement, food and sleep. You get a short report to keep.",
-    "Start, 2 minutes"
+    "Ten quick questions on sleep, nutrition and movement. It takes 2 minutes and ends with a report you can keep.",
+    "Start assessment"
    ],
    [
     "Personalise your plan and track your goals",
-    "We adjust the plan with you. You follow your movement in the BioScout app.",
-    "Open BioScout"
+    "We adjust the plan with you. Your training plan and goals live in the BioScout app.",
+    "Track your goals",
+    "Try the movement tools"
    ]
   ],
   "priv": "Your answers stay on this device. We don't see them.",
   "last": "See my last report",
   "ch": "Add a camera check?",
-  "cp": "Do three squats in front of your camera and see how far your knees bend. The video never leaves your device.",
+  "cp": "Do three squats: slow on the way down, explosive on the way up. We measure depth, knee load and power. The video never leaves your device.",
   "cy": "Add it, 1 minute",
   "cn": "Skip, show my report",
   "cw": "Optional. Loads about 20 MB the first time. Skip it if you have pain or squats aren't safe for you.",
   "load": "Getting the camera check ready. This can take a minute.",
   "fit": "Prop up your phone and step back until your hips, knees and feet are in the picture.",
-  "sq": "Do three slow squats.",
+  "sq": "Three squats. Slow down, explosive up. Keep your feet on the floor.",
   "cnt": "Squats",
   "fin": "Finish",
   "err": "The camera check couldn't start. You can still see your report.",
@@ -300,40 +301,37 @@ window.RGB_TEXT={
     "Add one portion of vegetables to dinner."
    ],
    [
-    "You reach the recommended weekly activity.",
-    "Add a brisk ten-minute walk on three days."
+    "You walk a lot on a normal day.",
+    "Add a ten-minute walk after one meal."
    ],
    [
     "You keep a steady rhythm.",
     "Get up within the same hour every day, weekends too."
    ],
    [
-    "You have protein at every main meal.",
-    "Add some protein to a meal that has none."
+    "You eat protein more than once a day.",
+    "Add eggs, fish, yoghurt or beans to one more meal."
    ],
    [
-    "You do strength work twice a week.",
-    "Plan two short strength sessions. Chair squats count."
+    "You lift weights twice a week.",
+    "Plan two short strength sessions. Squats to a chair count."
    ],
    [
     "You wake up rested.",
     "Get some daylight within an hour of waking."
    ],
    [
-    "Wholegrains and beans are a daily habit.",
+    "Wholegrain is a daily habit.",
     "Swap white bread, rice or pasta for wholegrain once."
    ],
    [
-    "You rarely sit for long.",
-    "Stand up once an hour."
+    "Your work keeps you moving.",
+    ""
    ]
   ],
   "long": "If you sleep long and still feel tired, mention it to a doctor.",
   "cam": "Camera check",
-  "deg": "average knee bend",
-  "over": "That is about what getting out of a chair takes, or more.",
-  "under": "Practise sitting down to a chair and standing up, slowly.",
-  "est": "An estimate from one camera.",
+  "est": "Estimates from one camera. Use them to compare with yourself later.",
   "dl": "Download my report",
   "dling": "Preparing…",
   "dlerr": "The download didn't work. Try again.",
@@ -342,17 +340,84 @@ window.RGB_TEXT={
   "title": "Your health report",
   "plan": "Your 7-day plan",
   "file": "RGB-Health-report",
-  "tq": "Health assessment"
+  "tq": "Health assessment",
+  "me": "YOU",
+  "job": [
+   "Stand up once an hour while you work.",
+   "Sit down for a few minutes every couple of hours.",
+   "",
+   "Plan easy days after the heaviest ones."
+  ],
+  "ih": "What bothers you most?",
+  "ip": "Tap a circle and pick what fits. Leave out what doesn't.",
+  "go": "Continue",
+  "said": "You mentioned",
+  "iss": [
+   [
+    "Insomnia",
+    "Waking up at night",
+    "Waking up tired",
+    "Snoring",
+    "Shift work"
+   ],
+   [
+    "Unhealthy eating",
+    "Overweight",
+    "Low energy",
+    "Cravings",
+    "Digestion"
+   ],
+   [
+    "Back pain",
+    "Knee pain",
+    "Shoulder pain",
+    "Hip pain",
+    "Foot or ankle pain",
+    "Neck pain"
+   ]
+  ],
+  "snore": "Snoring and waking up tired together are worth mentioning to a doctor.",
+  "cw2": "You mentioned pain. Skip the squats if they hurt.",
+  "ht": "Your height in cm",
+  "hterr": "Enter your height, from 120 to 220 cm.",
+  "down": "Slow down",
+  "up": "Push up fast!",
+  "calc": "Working out your numbers…",
+  "err2": "We couldn't read those squats. Make sure your whole body is in the picture.",
+  "retry": "Try again",
+  "m": [
+   "Squat depth",
+   "Knee contact load",
+   "Power on the way up"
+  ],
+  "mu": [
+   "°",
+   "× body weight",
+   "W/kg"
+  ],
+  "mt": [
+   "Knee bend at the lowest point.",
+   "Peak on each knee. Faster squats load it more.",
+   "Average per kilo of body weight."
+  ],
+  "ref": "Reference",
+  "to": "to",
+  "src": "References: depth, usual range in healthy adults (BioScout). Knee load, bodyweight squats (Glitsch et al. 2022). Power, standing up fast from a chair at 18 to 29 years (Campitelli et al.).",
+  "pre": "",
+  "iah": "",
+  "hurt": "Skip anything that hurts.",
+  "slow": "Your phone was too slow to measure this.",
+  "ten": "10 of 10"
  },
  "pt": {
   "n": [
    "Sono",
-   "Comida",
+   "Nutrição",
    "Movimento"
   ],
   "lc": [
    "sono",
-   "comida",
+   "nutrição",
    "movimento"
   ],
   "off": {
@@ -407,64 +472,64 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Quanto se mexe a ponto de respirar mais depressa?",
+    "Quanto anda a pé num dia normal?",
+    [
+     "Menos de 15 minutos",
+     0
+    ],
+    [
+     "15 a 30 minutos",
+     1
+    ],
+    [
+     "30 a 60 minutos",
+     2
+    ],
+    [
+     "Mais de uma hora",
+     3
+    ]
+   ],
+   [
+    "Levanta-se sempre à mesma hora?",
+    [
+     "Quase sempre",
+     3
+    ],
+    [
+     "Só durante a semana",
+     2
+    ],
     [
      "Quase nunca",
-     0
-    ],
-    [
-     "Cerca de uma hora por semana",
      1
     ],
     [
-     "Cerca de duas horas por semana",
+     "Não tenho rotina",
+     0
+    ]
+   ],
+   [
+    "Com que frequência come carne, peixe, ovos ou feijão?",
+    [
+     "Raramente",
+     0
+    ],
+    [
+     "Algumas vezes por semana",
+     1
+    ],
+    [
+     "Uma vez por dia",
      2
     ],
     [
-     "Duas horas e meia ou mais",
+     "Duas vezes por dia ou mais",
      3
     ]
    ],
    [
-    "Levanta-se à mesma hora, também ao fim de semana?",
-    [
-     "Nunca à mesma hora",
-     0
-    ],
-    [
-     "Só nos dias de trabalho",
-     1
-    ],
-    [
-     "Com cerca de uma hora de diferença",
-     2
-    ],
-    [
-     "Sim, quase sempre",
-     3
-    ]
-   ],
-   [
-    "Quantas das suas refeições têm uma boa fonte de proteína?",
-    [
-     "Quase nenhuma",
-     0
-    ],
-    [
-     "Uma por dia",
-     1
-    ],
-    [
-     "Duas por dia",
-     2
-    ],
-    [
-     "Todas as principais",
-     3
-    ]
-   ],
-   [
-    "Com que frequência faz treino de força?",
+    "Com que frequência levanta pesos?",
     [
      "Nunca",
      0
@@ -502,7 +567,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Com que frequência come cereais integrais, feijão ou lentilhas?",
+    "Com que frequência come pão integral, aveia ou arroz integral?",
     [
      "Quase nunca",
      0
@@ -521,22 +586,22 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Quanto tempo fica sentado(a) sem se levantar?",
+    "Como é sobretudo o seu trabalho?",
     [
-     "Três horas ou mais",
-     0
-    ],
-    [
-     "Cerca de duas horas",
+     "Sentado",
      1
     ],
     [
-     "Cerca de uma hora",
+     "De pé",
      2
     ],
     [
-     "Estou sempre a levantar-me",
+     "Trabalho físico leve",
      3
+    ],
+    [
+     "Trabalho físico pesado",
+     2
     ]
    ]
   ],
@@ -592,14 +657,14 @@ window.RGB_TEXT={
   "whoh": "Quem está por trás das luzes",
   "who": [
    "estuda o sono",
-   "estuda a alimentação",
+   "estuda a nutrição",
    "estuda o movimento"
   ],
   "whol": "Conheça-nos",
-  "h1": "Dormir, comer e mover-se melhor.",
+  "h1": "Dormir, Comer, Mexer, Repetir!",
   "sub": "Um plano feito por três cientistas. Toque numa luz para ver o que acontece sem ela.",
   "book": "Marcar a primeira sessão",
-  "chk": "Fazer a avaliação de 2 minutos",
+  "chk": "Fazer a avaliação de saúde",
   "how": "Como funciona",
   "s": [
    [
@@ -609,25 +674,26 @@ window.RGB_TEXT={
    ],
    [
     "Faça a nossa avaliação de saúde",
-    "Nove toques rápidos sobre movimento, comida e sono. Fica com um pequeno relatório.",
-    "Começar, 2 minutos"
+    "Dez perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório que pode guardar.",
+    "Começar a avaliação"
    ],
    [
     "Personalize o seu plano e acompanhe os seus objetivos",
-    "Ajustamos o plano consigo. Acompanha o seu movimento na aplicação BioScout.",
-    "Abrir a BioScout"
+    "Ajustamos o plano consigo. O seu plano de treino e os seus objetivos ficam na aplicação BioScout.",
+    "Acompanhar os objetivos",
+    "Experimentar as ferramentas de movimento"
    ]
   ],
   "priv": "As suas respostas ficam neste dispositivo. Nós não as vemos.",
   "last": "Ver o meu último relatório",
   "ch": "Juntar um teste com a câmara?",
-  "cp": "Faça três agachamentos em frente à câmara e veja quanto dobra os joelhos. O vídeo nunca sai do seu dispositivo.",
+  "cp": "Faça três agachamentos: lentos a descer, explosivos a subir. Medimos a profundidade, a carga no joelho e a potência. O vídeo nunca sai do seu dispositivo.",
   "cy": "Juntar, 1 minuto",
   "cn": "Saltar, ver o relatório",
   "cw": "Opcional. Carrega cerca de 20 MB na primeira vez. Salte se tiver dores ou se os agachamentos não forem seguros para si.",
   "load": "A preparar o teste com a câmara. Pode demorar um minuto.",
   "fit": "Apoie o telemóvel e afaste-se até se verem as ancas, os joelhos e os pés.",
-  "sq": "Faça três agachamentos lentos.",
+  "sq": "Três agachamentos. Lento a descer, explosivo a subir. Mantenha os pés no chão.",
   "cnt": "Agachamentos",
   "fin": "Terminar",
   "err": "Não foi possível iniciar o teste com a câmara. Pode ver o relatório na mesma.",
@@ -644,40 +710,37 @@ window.RGB_TEXT={
     "Junte uma porção de legumes ao jantar."
    ],
    [
-    "Atinge a atividade semanal recomendada.",
-    "Junte uma caminhada rápida de dez minutos em três dias."
+    "Anda bastante num dia normal.",
+    "Junte uma caminhada de dez minutos depois de uma refeição."
    ],
    [
     "Mantém um ritmo regular.",
     "Levante-se sempre dentro da mesma hora, também ao fim de semana."
    ],
    [
-    "Come proteína em todas as refeições principais.",
-    "Junte proteína a uma refeição que não a tenha."
+    "Come proteína mais do que uma vez por dia.",
+    "Junte ovos, peixe, iogurte ou feijão a mais uma refeição."
    ],
    [
-    "Faz treino de força duas vezes por semana.",
-    "Planeie dois treinos de força curtos. Sentar e levantar da cadeira conta."
+    "Levanta pesos duas vezes por semana.",
+    "Planeie dois treinos de força curtos. Agachar até uma cadeira conta."
    ],
    [
     "Acorda com a sensação de ter descansado.",
     "Apanhe luz do dia na primeira hora depois de acordar."
    ],
    [
-    "Cereais integrais e leguminosas são um hábito diário.",
+    "Os cereais integrais são um hábito diário.",
     "Troque uma vez o pão, arroz ou massa branca por integral."
    ],
    [
-    "Raramente fica muito tempo sentado(a).",
-    "Levante-se uma vez por hora."
+    "O seu trabalho mantém-no em movimento.",
+    ""
    ]
   ],
   "long": "Se dorme muito e continua com cansaço, fale com um médico.",
   "cam": "Teste com a câmara",
-  "deg": "flexão média do joelho",
-  "over": "É mais ou menos o que é preciso para se levantar de uma cadeira, ou mais.",
-  "under": "Pratique sentar-se e levantar-se de uma cadeira, devagar.",
-  "est": "Estimativa com uma só câmara.",
+  "est": "Estimativas com uma só câmara. Servem para se comparar consigo mais tarde.",
   "dl": "Descarregar o relatório",
   "dling": "A preparar…",
   "dlerr": "O download falhou. Tente de novo.",
@@ -686,17 +749,84 @@ window.RGB_TEXT={
   "title": "O seu relatório de saúde",
   "plan": "O seu plano de 7 dias",
   "file": "RGB-Health-relatorio",
-  "tq": "Avaliação de saúde"
+  "tq": "Avaliação de saúde",
+  "me": "EU",
+  "job": [
+   "Levante-se uma vez por hora enquanto trabalha.",
+   "Sente-se uns minutos de duas em duas horas.",
+   "",
+   "Planeie dias leves depois dos mais pesados."
+  ],
+  "ih": "O que mais o incomoda?",
+  "ip": "Toque num círculo e escolha o que se aplica. Deixe o resto.",
+  "go": "Continuar",
+  "said": "Referiu",
+  "iss": [
+   [
+    "Insónia",
+    "Acordar durante a noite",
+    "Acordar com cansaço",
+    "Ressonar",
+    "Trabalho por turnos"
+   ],
+   [
+    "Alimentação pouco saudável",
+    "Excesso de peso",
+    "Pouca energia",
+    "Desejos",
+    "Digestão"
+   ],
+   [
+    "Dor nas costas",
+    "Dor no joelho",
+    "Dor no ombro",
+    "Dor na anca",
+    "Dor no pé ou tornozelo",
+    "Dor no pescoço"
+   ]
+  ],
+  "snore": "Ressonar e acordar com cansaço, em conjunto, é algo a referir a um médico.",
+  "cw2": "Referiu dores. Salte os agachamentos se doerem.",
+  "ht": "A sua altura em cm",
+  "hterr": "Indique a sua altura, de 120 a 220 cm.",
+  "down": "Desça devagar",
+  "up": "Suba depressa!",
+  "calc": "A calcular os seus valores…",
+  "err2": "Não conseguimos ler os agachamentos. O corpo inteiro tem de aparecer na imagem.",
+  "retry": "Tentar de novo",
+  "m": [
+   "Profundidade",
+   "Carga de contacto no joelho",
+   "Potência a subir"
+  ],
+  "mu": [
+   "°",
+   "× peso corporal",
+   "W/kg"
+  ],
+  "mt": [
+   "Flexão do joelho no ponto mais baixo.",
+   "Máximo em cada joelho. Agachar mais depressa aumenta a carga.",
+   "Média por quilo de peso corporal."
+  ],
+  "ref": "Referência",
+  "to": "a",
+  "src": "Referências: profundidade, intervalo habitual em adultos saudáveis (BioScout). Carga no joelho, agachamentos sem peso (Glitsch et al. 2022). Potência, levantar-se depressa de uma cadeira aos 18 a 29 anos (Campitelli et al.).",
+  "pre": "",
+  "iah": "",
+  "hurt": "Salte tudo o que doer.",
+  "slow": "O seu telemóvel foi demasiado lento para medir isto.",
+  "ten": "10 de 10"
  },
  "de": {
   "n": [
    "Schlaf",
-   "Essen",
+   "Ernährung",
    "Bewegung"
   ],
   "lc": [
    "Schlaf",
-   "Essen",
+   "Ernährung",
    "Bewegung"
   ],
   "off": {
@@ -751,64 +881,64 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Wie viel bewegen Sie sich so, dass Sie schneller atmen?",
+    "Wie viel gehen Sie an einem normalen Tag zu Fuß?",
+    [
+     "Weniger als 15 Minuten",
+     0
+    ],
+    [
+     "15 bis 30 Minuten",
+     1
+    ],
+    [
+     "30 bis 60 Minuten",
+     2
+    ],
+    [
+     "Mehr als eine Stunde",
+     3
+    ]
+   ],
+   [
+    "Stehen Sie immer zur selben Zeit auf?",
+    [
+     "Meistens ja",
+     3
+    ],
+    [
+     "Nur unter der Woche",
+     2
+    ],
     [
      "Fast nie",
-     0
-    ],
-    [
-     "Etwa eine Stunde pro Woche",
      1
     ],
     [
-     "Etwa zwei Stunden pro Woche",
+     "Ich habe keine Routine",
+     0
+    ]
+   ],
+   [
+    "Wie oft essen Sie Fleisch, Fisch, Eier oder Bohnen?",
+    [
+     "Selten",
+     0
+    ],
+    [
+     "Ein paar Mal pro Woche",
+     1
+    ],
+    [
+     "Einmal am Tag",
      2
     ],
     [
-     "Zweieinhalb Stunden oder mehr",
+     "Zweimal am Tag oder öfter",
      3
     ]
    ],
    [
-    "Stehen Sie immer zur selben Zeit auf, auch am Wochenende?",
-    [
-     "Jeden Tag anders",
-     0
-    ],
-    [
-     "Nur an Arbeitstagen",
-     1
-    ],
-    [
-     "Auf etwa eine Stunde genau",
-     2
-    ],
-    [
-     "Ja, fast immer",
-     3
-    ]
-   ],
-   [
-    "Wie viele Ihrer Mahlzeiten enthalten eine gute Eiweißquelle?",
-    [
-     "Kaum eine",
-     0
-    ],
-    [
-     "Eine am Tag",
-     1
-    ],
-    [
-     "Zwei am Tag",
-     2
-    ],
-    [
-     "Jede Hauptmahlzeit",
-     3
-    ]
-   ],
-   [
-    "Wie oft tun Sie etwas, das Sie kräftiger macht?",
+    "Wie oft trainieren Sie mit Gewichten?",
     [
      "Nie",
      0
@@ -846,7 +976,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Wie oft essen Sie Vollkorn, Bohnen oder Linsen?",
+    "Wie oft essen Sie Vollkornbrot, Haferflocken oder Naturreis?",
     [
      "Kaum",
      0
@@ -865,22 +995,22 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Wie lange sitzen Sie, ohne aufzustehen?",
+    "Wie ist Ihre Arbeit überwiegend?",
     [
-     "Drei Stunden oder mehr",
-     0
-    ],
-    [
-     "Etwa zwei Stunden",
+     "Im Sitzen",
      1
     ],
     [
-     "Etwa eine Stunde",
+     "Im Stehen",
      2
     ],
     [
-     "Ich stehe ständig auf",
+     "Leichte körperliche Arbeit",
      3
+    ],
+    [
+     "Schwere körperliche Arbeit",
+     2
     ]
    ]
   ],
@@ -940,10 +1070,10 @@ window.RGB_TEXT={
    "erforscht Bewegung"
   ],
   "whol": "Lernen Sie uns kennen",
-  "h1": "Besser schlafen, essen und trainieren.",
+  "h1": "Schlafen, Essen, Bewegen, Wiederholen!",
   "sub": "Ein Plan von drei Fachleuten. Tippen Sie ein Licht an: Was passiert ohne es?",
   "book": "Ersten Termin buchen",
-  "chk": "Zum 2-Minuten-Check",
+  "chk": "Zum Gesundheitscheck",
   "how": "So funktioniert's",
   "s": [
    [
@@ -953,25 +1083,26 @@ window.RGB_TEXT={
    ],
    [
     "Unseren Gesundheitscheck machen",
-    "Neun kurze Fragen zu Bewegung, Essen und Schlaf. Am Ende steht ein kurzer Bericht zum Mitnehmen.",
-    "Starten, 2 Minuten"
+    "Zehn kurze Fragen zu Schlaf, Ernährung und Bewegung. Dauert 2 Minuten und endet mit einem Bericht zum Mitnehmen.",
+    "Check starten"
    ],
    [
     "Plan anpassen und Ziele verfolgen",
-    "Wir passen den Plan mit Ihnen an. Ihre Bewegung verfolgen Sie in der App BioScout.",
-    "BioScout öffnen"
+    "Wir passen den Plan mit Ihnen an. Trainingsplan und Ziele finden Sie in der App BioScout.",
+    "Ziele verfolgen",
+    "Bewegungstools ausprobieren"
    ]
   ],
   "priv": "Ihre Antworten bleiben auf diesem Gerät. Wir sehen sie nicht.",
   "last": "Meinen letzten Bericht ansehen",
   "ch": "Mit Kameratest?",
-  "cp": "Machen Sie drei Kniebeugen vor der Kamera und sehen Sie, wie weit sich Ihre Knie beugen. Das Video verlässt Ihr Gerät nie.",
+  "cp": "Machen Sie drei Kniebeugen: langsam hinunter, explosiv hinauf. Wir messen Tiefe, Kniebelastung und Leistung. Das Video verlässt Ihr Gerät nie.",
   "cy": "Ja, 1 Minute",
   "cn": "Überspringen, zum Bericht",
   "cw": "Freiwillig. Lädt beim ersten Mal etwa 20 MB. Überspringen Sie den Test, wenn Sie Schmerzen haben oder Kniebeugen für Sie nicht sicher sind.",
   "load": "Der Kameratest wird vorbereitet. Das kann eine Minute dauern.",
   "fit": "Stellen Sie das Handy auf und gehen Sie zurück, bis Hüfte, Knie und Füße im Bild sind.",
-  "sq": "Machen Sie drei langsame Kniebeugen.",
+  "sq": "Drei Kniebeugen. Langsam hinunter, explosiv hinauf. Die Füße bleiben am Boden.",
   "cnt": "Kniebeugen",
   "fin": "Beenden",
   "err": "Der Kameratest konnte nicht starten. Ihren Bericht können Sie trotzdem ansehen.",
@@ -988,40 +1119,37 @@ window.RGB_TEXT={
     "Essen Sie zum Abendessen eine Portion Gemüse mehr."
    ],
    [
-    "Sie erreichen die empfohlene Bewegung pro Woche.",
-    "Gehen Sie an drei Tagen zehn Minuten zügig spazieren."
+    "Sie gehen an einem normalen Tag viel zu Fuß.",
+    "Gehen Sie nach einer Mahlzeit zehn Minuten spazieren."
    ],
    [
     "Sie haben einen regelmäßigen Rhythmus.",
     "Stehen Sie jeden Tag innerhalb derselben Stunde auf, auch am Wochenende."
    ],
    [
-    "Sie essen zu jeder Hauptmahlzeit Eiweiß.",
-    "Ergänzen Sie Eiweiß bei einer Mahlzeit, die keines hat."
+    "Sie essen mehr als einmal am Tag Eiweiß.",
+    "Ergänzen Sie eine weitere Mahlzeit um Eier, Fisch, Joghurt oder Bohnen."
    ],
    [
-    "Sie trainieren zweimal pro Woche Ihre Kraft.",
-    "Planen Sie zwei kurze Krafteinheiten. Vom Sessel aufstehen zählt."
+    "Sie trainieren zweimal pro Woche mit Gewichten.",
+    "Planen Sie zwei kurze Krafteinheiten. Kniebeugen zum Sessel zählen."
    ],
    [
     "Sie wachen erholt auf.",
     "Holen Sie sich in der ersten Stunde nach dem Aufwachen Tageslicht."
    ],
    [
-    "Vollkorn und Hülsenfrüchte gehören täglich dazu.",
+    "Vollkorn gehört bei Ihnen täglich dazu.",
     "Nehmen Sie einmal Vollkorn statt Weißbrot, weißem Reis oder hellen Nudeln."
    ],
    [
-    "Sie sitzen selten lange.",
-    "Stehen Sie einmal pro Stunde auf."
+    "Ihre Arbeit hält Sie in Bewegung.",
+    ""
    ]
   ],
   "long": "Wenn Sie lange schlafen und trotzdem müde sind, sprechen Sie es ärztlich an.",
   "cam": "Kameratest",
-  "deg": "durchschnittliche Kniebeugung",
-  "over": "Das ist etwa so viel, wie man zum Aufstehen von einem Sessel braucht, oder mehr.",
-  "under": "Üben Sie, sich langsam auf einen Sessel zu setzen und wieder aufzustehen.",
-  "est": "Eine Schätzung mit nur einer Kamera.",
+  "est": "Schätzungen mit einer Kamera. Damit können Sie sich später mit sich selbst vergleichen.",
   "dl": "Bericht herunterladen",
   "dling": "Wird vorbereitet…",
   "dlerr": "Der Download hat nicht geklappt. Bitte noch einmal versuchen.",
@@ -1030,6 +1158,73 @@ window.RGB_TEXT={
   "title": "Ihr Gesundheitsbericht",
   "plan": "Ihr 7-Tage-Plan",
   "file": "RGB-Health-Bericht",
-  "tq": "Gesundheitscheck"
+  "tq": "Gesundheitscheck",
+  "me": "ICH",
+  "job": [
+   "Stehen Sie bei der Arbeit einmal pro Stunde auf.",
+   "Setzen Sie sich alle paar Stunden für einige Minuten hin.",
+   "",
+   "Planen Sie nach den schwersten Tagen leichte ein."
+  ],
+  "ih": "Was stört Sie am meisten?",
+  "ip": "Tippen Sie auf einen Kreis und wählen Sie, was zutrifft. Den Rest lassen Sie aus.",
+  "go": "Weiter",
+  "said": "Sie haben genannt",
+  "iss": [
+   [
+    "Schlaflosigkeit",
+    "Nachts aufwachen",
+    "Müde aufwachen",
+    "Schnarchen",
+    "Schichtarbeit"
+   ],
+   [
+    "Ungesundes Essen",
+    "Übergewicht",
+    "Wenig Energie",
+    "Heißhunger",
+    "Verdauung"
+   ],
+   [
+    "Rücken",
+    "Knie",
+    "Schulter",
+    "Hüfte",
+    "Fuß oder Knöchel",
+    "Nacken"
+   ]
+  ],
+  "snore": "Schnarchen und müdes Aufwachen zusammen sollten Sie ärztlich ansprechen.",
+  "cw2": "Sie haben Schmerzen genannt. Lassen Sie die Kniebeugen aus, wenn sie wehtun.",
+  "ht": "Ihre Größe in cm",
+  "hterr": "Geben Sie Ihre Größe ein, 120 bis 220 cm.",
+  "down": "Langsam hinunter",
+  "up": "Schnell hinauf!",
+  "calc": "Ihre Werte werden berechnet…",
+  "err2": "Wir konnten die Kniebeugen nicht auslesen. Ihr ganzer Körper muss im Bild sein.",
+  "retry": "Noch einmal",
+  "m": [
+   "Tiefe der Kniebeuge",
+   "Kontaktkraft im Knie",
+   "Leistung beim Hochdrücken"
+  ],
+  "mu": [
+   "°",
+   "× Körpergewicht",
+   "W/kg"
+  ],
+  "mt": [
+   "Kniebeugung am tiefsten Punkt.",
+   "Spitze pro Knie. Schnellere Kniebeugen belasten mehr.",
+   "Durchschnitt pro Kilo Körpergewicht."
+  ],
+  "ref": "Referenz",
+  "to": "bis",
+  "src": "Referenzen: Tiefe, üblicher Bereich bei gesunden Erwachsenen (BioScout). Kniebelastung, Kniebeugen ohne Gewicht (Glitsch et al. 2022). Leistung, schnelles Aufstehen vom Sessel mit 18 bis 29 Jahren (Campitelli et al.).",
+  "pre": "Schmerzen: ",
+  "iah": ": Schmerzen",
+  "hurt": "Lassen Sie alles aus, was wehtut.",
+  "slow": "Ihr Handy war dafür zu langsam.",
+  "ten": "10 von 10"
  }
 }[window.BGB_LANG||"en"];
