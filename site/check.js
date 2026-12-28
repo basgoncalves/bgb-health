@@ -9,9 +9,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
 function sum(a){var s=[0,0,0];a.forEach(function(v,k){s[k%3]+=v});return s}
 function lit(a){glow(sum(a).map(function(v){return .1+.9*v/9}))}
 function glow(v){L.forEach(function(l,k){l.style.setProperty("--a",v[k])});$("me").style.color=.3*v[0]+.59*v[1]+.11*v[2]>.45?"#0c0d11":"#f4f5f7"}
-function mix(s){var c=s.map(function(v){return 38+217*v/9}),M=Math.max.apply(0,c);return c.map(function(v){return Math.round((130+110*M/255)*Math.pow(v/M,1.8))})}
+// one position for both the map and the colour: level scores sit in the middle, a stronger area pulls towards its circle
+var P=[[50,32],[32,63],[68,63]],C=[50,52.7];
+function pull(s){var p=s.map(function(v){return Math.pow(v,2.5)}),T=p[0]+p[1]+p[2];return p.map(function(v){return T?v/T:1/3})}
+function spot(s){var w=pull(s),m=C.slice();P.forEach(function(q,k){m[0]+=w[k]*1.5*(q[0]-C[0]);m[1]+=w[k]*1.5*(q[1]-C[1])});return m}
+// near the middle the colour is white like the map there, and it gets stronger with the distance; brightness follows the best score
+function mix(s){var w=pull(s),m=spot(s),f=Math.pow(Math.min(1,Math.max(0,(Math.hypot(m[0]-C[0],m[1]-C[1])-4)/12)),1.6),M=Math.max.apply(0,w),n=Math.min.apply(0,w),V=255*(.55+.45*Math.min(1,Math.max.apply(0,s)/7));return w.map(function(v){return Math.round(V*(1-.96*f*(M>n?(M-v)/(M-n):0)))})}
 function dark(c){return .2126*Math.pow(c[0]/255,2.2)+.7152*Math.pow(c[1]/255,2.2)+.0722*Math.pow(c[2]/255,2.2)<.18}
-function name(c){var M=Math.max.apply(0,c),m=Math.min.apply(0,c),d=M-m;if(d/M<.2)return M>190?"white":"grey";
+function name(c){var M=Math.max.apply(0,c),m=Math.min.apply(0,c),d=M-m;if(d/M<.2)return M>210?"white":"grey";
  var h=M===c[0]?((c[1]-c[2])/d+6)%6:M===c[1]?(c[2]-c[0])/d+2:(c[0]-c[1])/d+4;h*=60;
  return h<14||h>=345?"red":h<44?"orange":h<72?"yellow":h<155?"green":h<200?"cyan":h<250?"blue":h<290?"violet":"pink"}
 function mode(m,f){app.setAttribute("data-mode",m);["quiz","issues","offer","cam","result"].forEach(function(k){$(k).hidden=k!==m});if(f){$(f).focus({preventScroll:true});window.scrollTo(0,0)}}
@@ -53,11 +58,11 @@ function scale(r,u){var p=function(x){return Math.max(0,Math.min(100,(x-r[2])/(r
  if(u!=null){var o=el(u.length?"s":"u");o.style.left=p(u.length?u[0]:u)+"%";if(u.length)o.style.width=p(u[1])-p(u[0])+"%";b.appendChild(o)}return b}
 var SRC=[["National Sleep Foundation 2015","https://pubmed.ncbi.nlm.nih.gov/29073412/"],["EFSA","https://www.efsa.europa.eu/en/press/news/120209"],["BioScout","https://basgoncalves.github.io/bioscout-web/"],["Glitsch et al. 2022","https://doi.org/10.3390/app12010255"],["Campitelli et al.","https://pmc.ncbi.nlm.nih.gov/articles/PMC10209912"]];
 function srcs(){return SRC.slice(0,saved.cam?5:2).map(function(x,k){return[[S.n[0],S.prot].concat(S.m)[k]].concat(x)})}
-// the three circles with the person placed by the scores: level scores sit in the middle, a stronger area pulls towards its circle
-function map(w){var c=document.createElement("canvas"),x=c.getContext("2d"),u=w/100,s=sum(saved.a),P=[[50,32],[32,63],[68,63]],C=[50,52.7],p=s.map(function(v){return Math.pow(v,2.5)}),T=p[0]+p[1]+p[2];c.width=w;c.height=Math.round(95*u);
+// the three circles with the person placed by the scores
+function map(w){var c=document.createElement("canvas"),x=c.getContext("2d"),u=w/100,s=sum(saved.a);c.width=w;c.height=Math.round(95*u);
  x.globalCompositeOperation="screen";["#ff3b30","#00d26a","#2f6bff"].forEach(function(f,k){x.fillStyle=f;x.beginPath();x.arc(P[k][0]*u,P[k][1]*u,32*u,0,7);x.fill()});x.globalCompositeOperation="source-over";
  var font=function(z){x.font="700 "+z*u+"px Archivo,system-ui,sans-serif"};x.fillStyle="#0c0d11";x.textAlign="center";x.textBaseline="middle";font(4.6);[[50,7.5],[23,80],[77,80]].forEach(function(q,k){x.fillText(S.n[k],q[0]*u,q[1]*u)});
- var m=C.slice();if(T)P.forEach(function(q,k){m[0]+=p[k]/T*1.5*(q[0]-C[0]);m[1]+=p[k]/T*1.5*(q[1]-C[1])});
+ var m=spot(s);
  x.fillStyle="#fff";x.strokeStyle="#0c0d11";x.lineWidth=.9*u;x.beginPath();x.arc(m[0]*u,m[1]*u,9.5*u,0,7);x.fill();x.stroke();
  x.save();x.translate(m[0]*u,(m[1]-6.6)*u);x.scale(.2*u,.2*u);x.fillStyle="#0c0d11";x.beginPath();x.arc(0,8,7,0,7);x.fill();x.lineWidth=7;x.lineCap="round";x.stroke(new Path2D("M-18 11c1 9 8 14 18 14s17-5 18-14M0 25v16"));x.restore();
  font(3.6);x.fillStyle="#0c0d11";x.fillText(S.me,m[0]*u,(m[1]+5.6)*u);return c}
