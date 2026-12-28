@@ -429,7 +429,9 @@ window.RGB_TEXT={
   "csend": "Send",
   "sending": "Sending…",
   "sent": "Sent. We'll reply by email.",
-  "senterr": "That didn't send. Check your connection and try again."
+  "senterr": "That didn't send. Check your connection and try again.",
+  "wh": "Where you are now",
+  "wp": "The closer you are to a circle, the stronger that area is."
  },
  "pt": {
   "n": [
@@ -771,7 +773,7 @@ window.RGB_TEXT={
   "plan": "O seu plano de 7 dias",
   "file": "RGB-Health-relatorio",
   "tq": "Avaliação de saúde",
-  "me": "EU",
+  "me": "TU",
   "job": [
    "Levante-se uma vez por hora enquanto trabalha.",
    "Sente-se uns minutos de duas em duas horas.",
@@ -860,7 +862,9 @@ window.RGB_TEXT={
   "csend": "Enviar",
   "sending": "A enviar…",
   "sent": "Enviado. Respondemos por email.",
-  "senterr": "Não foi enviado. Verifique a ligação e tente de novo."
+  "senterr": "Não foi enviado. Verifique a ligação e tente de novo.",
+  "wh": "Onde está agora",
+  "wp": "Quanto mais perto de um círculo, mais forte está essa área."
  },
  "de": {
   "n": [
@@ -1202,7 +1206,7 @@ window.RGB_TEXT={
   "plan": "Ihr 7-Tage-Plan",
   "file": "RGB-Health-Bericht",
   "tq": "Gesundheitscheck",
-  "me": "ICH",
+  "me": "DU",
   "job": [
    "Stehen Sie bei der Arbeit einmal pro Stunde auf.",
    "Setzen Sie sich alle paar Stunden für einige Minuten hin.",
@@ -1291,6 +1295,8 @@ window.RGB_TEXT={
   "csend": "Senden",
   "sending": "Wird gesendet…",
   "sent": "Gesendet. Wir antworten per E-Mail.",
-  "senterr": "Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal."
+  "senterr": "Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+  "wh": "Wo Sie gerade stehen",
+  "wp": "Je näher an einem Kreis, desto stärker ist dieser Bereich."
  }
 }[window.BGB_LANG||"en"];
