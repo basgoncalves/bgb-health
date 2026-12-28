@@ -1,18 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){}}</script>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../bgb-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../bgb-192.png"><meta name="theme-color" content="#2f7a55">
-<title>Book · RGB Health</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
-<script src="i18n.js"></script>
-</head><body>
-<div class="draft">Test version. Bookings are saved to the test database; no payment is taken. <a href="../bookings/">Staff login</a></div>
-<div class="w">
-<header><a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="../bgb-icon.svg" alt="" width="36" height="36" style="border-radius:9px">RGB <span>Health</span></a><a class="newv" href="v2/book.html">New version</a>
-<nav class="topnav"><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="team.html">Team</a><a class="btn" href="book.html" style="padding:7px 14px;color:#fff;margin-left:16px">Book</a></nav></header>
-<section id="book">
-<h2 id="services">Book a consultation</h2>
+<title>Book · RGB Health</title><link rel="icon" href="../rgb-icon.svg?v=9ed114d4" type="image/svg+xml"><link rel="apple-touch-icon" href="../rgb-192.png?v=1a403a0d"><meta property="og:title" content="RGB Health"><meta property="og:description" content="Try our 2 minute assessment"><meta property="og:image" content="https://basgoncalves.github.io/rgb-health/rgb-512.png"><meta property="og:type" content="website"><link rel="manifest" href="manifest.webmanifest?v=b30cc1a7"><meta name="apple-mobile-web-app-title" content="RGB Health"><meta name="theme-color" content="#0c0d11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..800&display=swap"><link rel="stylesheet" href="v2.css?v=f01e4d87"><script src="i18n.js?v=75d60aa8"></script><script src="install.js?v=18a945b0"></script></head><body>
+<div class="test"><div class="w"><span>Test version: no payment is taken.</span><a href="old/book.html">Old version</a><a href="../bookings/">Staff login</a></div></div>
+<header><div class="w"><a class="logo" href="index.html"><img src="../rgb-logo.svg?v=fcaefea8" alt="" width="42" height="36">RGB Health</a><button id="shareapp" type="button" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M7 11H5v10h14V11h-2"/></svg></button><span id="shared" role="status"></span>
+<nav class="topnav"><a href="team.html">Team</a><a href="book.html" class="on">Sessions</a></nav><button id="getapp" type="button" hidden><svg viewBox="0 0 24 23" aria-hidden="true"><g style="isolation:isolate"><circle cx="12" cy="7.5" r="7" fill="#ff3b30"/><circle cx="7.5" cy="15" r="7" fill="#00d26a"/><circle cx="16.5" cy="15" r="7" fill="#2f6bff"/></g></svg><span>Download app</span></button></div></header>
+<main><section id="book" class="w">
+<h1 id="services">Book a consultation</h1>
 <p class="sub">All sessions are online by video. For healthy adults; we don't treat medical conditions.</p>
 <div class="steps" id="steps"><span class="on">1 · Service</span><span>2 · Date &amp; time</span><span>3 · Your details</span></div>
 
@@ -35,7 +29,7 @@
   <label for="goal">What would you like help with?<textarea id="goal" rows="3" placeholder="e.g. first half marathon in spring, want to fuel properly"></textarea></label>
   <label class="check" for="hc"><input id="hc" type="checkbox" required> I'm a healthy adult and not looking for treatment of a medical condition.</label>
   <label class="check" for="gd"><input id="gd" type="checkbox" required> I agree that RGB Health stores my details to run the consultation (privacy policy).</label>
-  <div class="nav"><button type="button" class="btn ghost" data-back="2">Back</button><button class="btn" id="pay">Confirm and pay</button></div>
+  <div class="nav"><button type="button" class="btn ghost" data-back="2">Back</button><button class="btn" id="pay">Send booking</button></div>
  </form>
 </div></div>
 
@@ -45,17 +39,16 @@
  <p class="sub">Payment and the email with your video link are not live yet in this test version.</p>
  <button class="btn ghost" id="again">Book another</button>
 </div></div>
-</section>
-</div>
-<footer><div class="w">RGB Health · Vienna, Austria · Online across Europe<br>Draft site. Prices and services are examples. Impressum and privacy policy will go here.</div></footer>
+</section></main>
+<footer><div class="w"><p>RGB Health, Vienna. Online across Europe.</p><p>Draft site. Prices are examples. Impressum and privacy policy will go here.</p></div></footer>
 <script>
 const SV=[
- {id:"init",tag:"Start here",t:"Initial assessment",d:"Joint 42-minute session: goals, training history, eating habits, movement screen.",min:42,p:50,who:"Both"},
+ {id:"init",tag:"Start here",t:"Initial assessment",d:"Joint 42-minute session: goals, training history, eating habits, movement screen.",min:42,p:50,who:"Basílio and Gwen"},
  {id:"train",tag:"Training",t:"Training consultation",d:"Programme design, running technique, load management, return to training.",min:50,p:33,who:"Basílio"},
  {id:"nutri",tag:"Nutrition",t:"Nutrition consultation",d:"Everyday eating, fuelling for sport, body composition goals.",min:50,p:33,who:"Gwen"},
  {id:"gait",tag:"Biomechanics",t:"Running video analysis",d:"Send phone videos of your running; we review technique and give drills.",min:45,p:40,who:"Basílio"},
- {id:"coach",tag:"Monthly",t:"Coaching package",d:"Monthly plan updates, two check-in calls and chat support. Cancel any time.",min:30,p:63,who:"Both",per:"/ month"},
- {id:"chk",tag:"Follow-up",t:"Follow-up call",d:"Short check-in to adjust your plan.",min:25,p:19,who:"Either"}];
+ {id:"coach",tag:"Monthly",t:"Coaching package",d:"Monthly plan updates, two check-in calls and chat support. Cancel any time.",min:30,p:63,who:"Basílio and Gwen",per:" a month"},
+ {id:"chk",tag:"Follow-up",t:"Follow-up call",d:"Short check-in to adjust your plan.",min:25,p:19,who:"Basílio or Gwen"}];
 const SB="https://gfzqvaumziuiwfrwhhes.supabase.co",KEY="sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC";
 const H={apikey:KEY,"Content-Type":"application/json"};
 function vienna(d,t){const [h,m]=t.split(":").map(Number);const probe=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),h,m));
@@ -98,9 +91,9 @@ $("f").onsubmit=async e=>{e.preventDefault();const btn=$("pay");btn.disabled=tru
   if(!r.ok)throw new Error(await r.text());
   $("sum4").textContent=`${B.svc.t} on ${B.when} for ${row.name}. We'll confirm by email at ${row.email}.`;go(4)}
  catch(err){alertBox("The booking couldn't be saved. Check your connection and try again.")}
- finally{btn.disabled=false;btn.textContent="Confirm and pay"}};
-function alertBox(m){let el=$("err");if(!el){el=document.createElement("p");el.id="err";el.setAttribute("role","alert");el.style.cssText="color:var(--warm);font-weight:600;margin:8px 0 0";$("book").querySelector(".steps").after(el)}el.textContent=m;setTimeout(()=>el.textContent="",6000)}
+ finally{btn.disabled=false;btn.textContent="Send booking"}};
+function alertBox(m){let el=$("err");if(!el){el=document.createElement("p");el.id="err";el.setAttribute("role","alert");el.style.cssText="color:var(--r);font-weight:600;margin:8px 0 0";$("book").querySelector(".steps").after(el)}el.textContent=m;setTimeout(()=>el.textContent="",6000)}
 $("again").onclick=()=>{$("f").reset();B.svc=null;document.querySelectorAll(".s").forEach(x=>x.setAttribute("aria-pressed",false));$("n1").disabled=true;go(1)};
+{const q=new URLSearchParams(location.search).get("s"),b=q&&[...document.querySelectorAll(".s")].find(x=>x.dataset.id===q);if(b)b.click()}
 </script>
-<script src="track.js" defer></script>
-</body></html>
+<script src="track.js?v=9b14222b" defer></script></body></html>

@@ -78,7 +78,7 @@ function result(){var s=sum(saved.a),c=mix(s),css="rgb("+c+")",u=$("areas");lit(
 // camera check
 var stream=null,run=0;
 function stop(){run++;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$("v").srcObject=null}
-var B=new URL("../../../bioscout-web/assets/",location.href).href,lm=null;
+var B=new URL("../../bioscout-web/assets/",location.href).href,lm=null;
 async function model(){if(lm)return lm;var m=await import(B+"vendor/vision_bundle.mjs"),f=await m.FilesetResolver.forVisionTasks(B+"vendor/wasm");
  var o=function(d){return{baseOptions:{modelAssetPath:B+"pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:1}};
  try{lm=await m.PoseLandmarker.createFromOptions(f,o("GPU"))}catch(e){lm=await m.PoseLandmarker.createFromOptions(f,o("CPU"))}return lm}
@@ -136,7 +136,7 @@ $("cf").onsubmit=async function(e){e.preventDefault();var b=$("csend");b.disable
  try{var r=await fetch("https://gfzqvaumziuiwfrwhhes.supabase.co/rest/v1/contact_requests",{method:"POST",headers:{apikey:"sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({sport:$("cs").value.trim(),name:$("cn").value.trim(),email:$("ce").value.trim(),message:$("ct").value.trim()||null,consent_gdpr:$("cg").checked})});ok=r.ok}catch(x){}
  b.disabled=false;$("cmsg").textContent=ok?S.sent:S.senterr;if(ok)$("cf").reset()};
 // counts finished assessments (no answers are sent)
-function count(){if(location.protocol==="file:"||navigator.doNotTrack==="1")return;try{fetch("https://gfzqvaumziuiwfrwhhes.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:"v2-check-done",source:"direct",device:matchMedia("(max-width:760px)").matches?"mobile":"desktop"})}).catch(function(){})}catch(e){}}
+function count(){if(location.protocol==="file:"||navigator.doNotTrack==="1")return;try{fetch("https://gfzqvaumziuiwfrwhhes.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:"check-done",source:"direct",device:matchMedia("(max-width:760px)").matches?"mobile":"desktop"})}).catch(function(){})}catch(e){}}
 // changing language reloads the page: keep the place and the answers for that one reload, in this tab only
 var F=["cs","cn","ce","ct","ht"];
 document.addEventListener("change",function(e){if(e.target.id!=="lang")return;try{sessionStorage.setItem("rgb_place",JSON.stringify({m:app.getAttribute("data-mode"),i:i,a:ans,p:pick,x:iss,k:area,y:scrollY,f:F.map(function(q){return $(q).value}),g:$("cg").checked,o:!$("cf").hidden}))}catch(x){}},true);

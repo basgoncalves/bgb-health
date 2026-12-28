@@ -146,7 +146,7 @@ $("nt").onclick=async()=>{try{
 setInterval(()=>{if(!$("app").hidden&&!document.hidden)load()},60000);
 boot();
 
-const PN={index:"Home",book:"Booking",team:"Team",basilio:"Basílio",gwen:"Gwen"};
+const PN={index:"Home",book:"Booking",team:"Team",basilio:"Basílio",gwen:"Gwen",check:"Assessment","check-done":"Assessment finished","v2-index":"Home (test period)","v2-check":"Assessment (test period)","v2-check-done":"Assessment finished (test period)","v2-book":"Booking (test period)","v2-team":"Team (test period)","old-index":"Old version: home","old-book":"Old version: booking","old-team":"Old version: team"};
 async function traffic(){const days=+$("rng").value,since=new Date(Date.now()-days*864e5);since.setHours(0,0,0,0);
  const [v,b]=await Promise.all([db.from("page_views").select("at,page,source,device").gte("at",since.toISOString()).limit(20000),
   db.from("bookings").select("created_at").gte("created_at",since.toISOString())]);

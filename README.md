@@ -1,4 +1,4 @@
 # RGB Health
 
-Client site: https://basgoncalves.github.io/bgb-health/site/
-Staff bookings: https://basgoncalves.github.io/bgb-health/bookings/
+Client site: https://basgoncalves.github.io/rgb-health/site/
+Staff bookings: https://basgoncalves.github.io/rgb-health/bookings/
