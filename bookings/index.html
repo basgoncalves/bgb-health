@@ -18,7 +18,7 @@ form{display:grid;gap:14px;max-width:400px}
 label{display:grid;gap:6px;font-weight:600}
 input:not([type=checkbox]),select{font:400 16px var(--f);color:var(--fg);background:var(--bg);border:1px solid #5b616e;border-radius:12px;padding:11px 12px}
 .btn{background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:99px;padding:11px 20px;font:650 16px/1.2 var(--f);cursor:pointer}
-.btn.ghost{background:none;color:var(--fg);border-color:#4a4f5b}.btn.small{padding:9px 16px;font-size:15px}.btn.bad{background:none;color:var(--bad);border-color:var(--bad)}.btn:disabled{opacity:.45;cursor:default}
+a.btn{text-decoration:none;display:inline-block}.btn.ghost{background:none;color:var(--fg);border-color:#4a4f5b}.btn.small{padding:9px 16px;font-size:15px}.btn.bad{background:none;color:var(--bad);border-color:var(--bad)}.btn:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .msg{font-size:15px;color:var(--muted);min-height:1.2em;margin:0 0 10px}
@@ -61,7 +61,7 @@ input:not([type=checkbox]),select{font:400 16px var(--f);color:var(--fg);backgro
  <div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="book">Bookings</button><button role="tab" data-tab="req">Requests</button><button role="tab" data-tab="sug">Suggestions</button><button role="tab" data-tab="av">Availability</button><button role="tab" data-tab="tra">Traffic</button></div>
  <p class="msg" id="am" role="status"></p>
  <section id="p-book"><div class="bar"><select id="flt" aria-label="Show"><option value="up">Upcoming</option><option value="all">All</option><option value="cancelled">Cancelled</option></select><button class="btn small ghost" id="rf">Refresh</button></div><div class="list" id="list"></div></section>
- <section id="p-req" hidden><p class="msg">Questionnaires and sport-specific requests. Health answers are private: delete them when you no longer need them.</p><div class="list" id="reqs"></div></section>
+ <section id="p-req" hidden><p class="msg">Questionnaires and sport-specific requests. Health answers are private: delete them when you no longer need them. Email and WhatsApp open a draft in your own app; “Mark as answered” only moves the request down the list.</p><div class="list" id="reqs"></div></section>
  <section id="p-sug" hidden><p class="msg">Written by people testing the app. Tick the ones you want, copy them and paste them into the chat with Claude.</p>
   <div class="bar"><select id="sf" aria-label="Show suggestions"><option value="new">Open</option><option value="done">Done</option></select><button class="btn small ghost" id="sall">Select all</button><button class="btn small" id="scp" disabled>Copy</button><button class="btn small ghost" id="sdn" disabled>Mark as done</button></div><div class="list" id="sugs"></div></section>
  <section id="p-av" hidden><p class="msg">Weekly times in Vienna time. Clients only see consultations whose expert is free then. Tap a time to turn it on or off; it saves by itself.</p>
@@ -120,17 +120,21 @@ $("rf").onclick=load;$("flt").onchange=load;
 
 // requests for a sport-specific assessment, sent from the end of the health assessment
 const HQ={heart:"Heart condition, high blood pressure or chest pain",faint:"Dizziness or fainting",pain:"Pain or an injury",cond:"Long-term condition or regular medication",preg:"Pregnant, or gave birth in the last 6 months",food:"Food allergy, intolerance or special diet",sleep:"Trouble sleeping most weeks"};
+// replies open in the mail app or WhatsApp with a short draft; health answers are never put in it
+const MSG={en:["Your request to RGB Health","Hi {n},\n\nThank you for writing to RGB Health.\n\n\n\nBest wishes,\nRGB Health"],pt:["O seu pedido à RGB Health","Olá {n},\n\nObrigado por escrever à RGB Health.\n\n\n\nCumprimentos,\nRGB Health"],de:["Ihre Anfrage an RGB Health","Hallo {n},\n\nvielen Dank für Ihre Nachricht an RGB Health.\n\n\n\nViele Grüße\nRGB Health"]};
+function reply(r,l){const m=MSG[l]||MSG.en,n=String(r.name).trim().split(/\s+/)[0],t=m[1].replace("{n}",()=>n),ph=String(r.phone||"").trim(),dg=ph.replace(/^00/,"+").replace(/\D/g,""),intl=/^(\+|00)/.test(ph)&&dg.length>7;
+ return `<a class="btn small" target="_top" href="mailto:${encodeURIComponent(r.email).replace(/%40/g,"@")}?subject=${encodeURIComponent(m[0])}&body=${encodeURIComponent(t.replace(/\n/g,"\r\n"))}">Email</a>${intl?`<a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/${dg}?text=${encodeURIComponent(t.split("\n\n").slice(0,2).join("\n\n"))}">WhatsApp</a>`:""}${dg.length>5?`<a class="btn small ghost" target="_top" href="tel:${intl?"+":""}${dg}">Call</a>`:""}`}
 async function reqs(){if($("reqs").querySelector("[data-sure]"))return;const [c,q]=await Promise.all([db.from("contact_requests").select("*").eq("status","new").order("created_at",{ascending:false}),db.from("intakes").select("*").order("created_at",{ascending:false}).limit(200)]);
  const mail=e=>`<span style="user-select:all">${esc(e)}</span>`,L=[...(q.data||[]).map(r=>({t:r.created_at,n:r.status==="new",h:`<div class="bk"><div class="h"><span class="when">${esc(r.name)}</span><span class="pill ${r.status==="new"?"pending":"confirmed"}">${r.status==="new"?"questionnaire":"answered"}</span></div>
   <div class="who">${mail(r.email)}${r.phone?" · "+mail(r.phone):""} · ${esc((r.lang||"").toUpperCase())} · ${fmt(r.created_at)}</div>${r.focus?`<div>About: ${esc(r.focus)}</div>`:""}${r.goal?`<div class="goal">${esc(r.goal)}</div>`:""}
   ${r.health.some(k=>HQ[k])?`<ul class="hl">${r.health.filter(k=>HQ[k]).map(k=>`<li>${HQ[k]}</li>`).join("")}</ul>`:`<div class="who">Nothing ticked in the health questions</div>`}${r.health_note?`<div class="goal">${esc(r.health_note)}</div>`:""}
-  <div class="bar" style="margin:4px 0 0">${r.status==="new"?`<button class="btn small" data-q="${r.id}">Answered</button>`:""}<button class="btn small bad" data-del="${r.id}">Delete</button></div></div>`})),
+  <div class="bar" style="margin:4px 0 0">${reply(r,r.lang)}<button class="btn small ghost" data-q="${r.id}" data-to="${r.status==="new"?"done":"new"}">${r.status==="new"?"Mark as answered":"Open again"}</button><button class="btn small bad" data-del="${r.id}">Delete</button></div></div>`})),
  ...(c.data||[]).map(r=>({t:r.created_at,n:true,h:`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
-  <div class="who">${esc(r.name)} · ${mail(r.email)} · ${fmt(r.created_at)}</div>${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0"><button class="btn small" data-r="${r.id}">Answered</button></div></div>`}))].sort((a,b)=>b.n-a.n||(a.t<b.t?1:-1));
+  <div class="who">${esc(r.name)} · ${mail(r.email)} · ${fmt(r.created_at)}</div>${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0">${reply(r)}<button class="btn small ghost" data-r="${r.id}">Mark as answered</button></div></div>`}))].sort((a,b)=>b.n-a.n||(a.t<b.t?1:-1));
  count("req",L.filter(x=>x.n).length);$("reqs").innerHTML=L.length?L.map(x=>x.h).join(""):'<div class="empty">No requests yet.</div>'}
 $("reqs").onclick=async e=>{const b=e.target.closest("[data-r],[data-q],[data-del]");if(!b)return;const d=b.dataset;
  if(d.del&&!d.sure){d.sure=1;b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent="Delete"}},4000);return}
- b.disabled=true;delete d.sure;const {error}=d.del?await db.from("intakes").delete().eq("id",d.del):await db.from(d.q?"intakes":"contact_requests").update({status:"done"}).eq("id",d.q||d.r);$("am").textContent=error?"Couldn't save: "+error.message:"";reqs()};
+ b.disabled=true;delete d.sure;const {error}=d.del?await db.from("intakes").delete().eq("id",d.del):await db.from(d.q?"intakes":"contact_requests").update({status:d.to||"done"}).eq("id",d.q||d.r);$("am").textContent=error?"Couldn't save: "+error.message:"";reqs()};
 // weekly availability per person
 let AV=[],P="basilio",W=1;const WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],TM=[];for(let h=7;h<21;h++)for(const m of["00","30"])TM.push(String(h).padStart(2,"0")+":"+m);
 async function avail(){const {data,error}=await db.from("availability").select("*");if(error){$("avn").textContent="Couldn't load: "+error.message;return}AV=data;drawAv()}
@@ -172,7 +176,7 @@ async function load(){reqs();sugs();$("am").textContent="Loading…";
   <div class="who">${esc(b.name)} · <span style="user-select:all">${esc(b.email)}</span>${b.phone?` · <span style="user-select:all">${esc(b.phone)}</span>`:""}</div>
   ${b.focus?`<div>About: ${esc(b.focus)}</div>`:""}
   ${b.goal?`<div class="goal">${esc(b.goal)}</div>`:""}
-  <div class="bar" style="margin:4px 0 0">${b.status!=="confirmed"&&b.status!=="cancelled"?`<button class="btn small" data-id="${b.id}" data-s="confirmed">Confirm</button>`:""}${b.status!=="cancelled"?`<button class="btn small bad" data-id="${b.id}" data-s="cancelled">Cancel</button>`:`<button class="btn small ghost" data-id="${b.id}" data-s="pending">Restore</button>`}</div></div>`).join("")}
+  <div class="bar" style="margin:4px 0 0">${reply(b)}${b.status!=="confirmed"&&b.status!=="cancelled"?`<button class="btn small" data-id="${b.id}" data-s="confirmed">Confirm</button>`:""}${b.status!=="cancelled"?`<button class="btn small bad" data-id="${b.id}" data-s="cancelled">Cancel</button>`:`<button class="btn small ghost" data-id="${b.id}" data-s="pending">Restore</button>`}</div></div>`).join("")}
 $("list").onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;b.disabled=true;
  const {error}=await db.from("bookings").update({status:b.dataset.s}).eq("id",b.dataset.id);
  $("am").textContent=error?"Couldn't update: "+error.message:"Updated.";load()};
