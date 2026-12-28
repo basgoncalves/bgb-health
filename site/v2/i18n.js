@@ -27,7 +27,7 @@ function walk(root){if(I<0)return;
 function switcher(){var nav=document.querySelector("nav.topnav");if(!nav||document.getElementById("lang"))return;
  var s=document.createElement("select");s.id="lang";s.className="langsel";s.setAttribute("aria-label","Language");
  [["en","EN"],["pt","PT"],["de","DE"]].forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];if(o[0]===lang)e.selected=true;s.appendChild(e)});
- s.onchange=function(){try{localStorage.setItem("bgb_lang",s.value)}catch(e){}location.reload()};nav.appendChild(s)}
+ s.onchange=function(){try{localStorage.setItem("bgb_lang",s.value)}catch(e){}var u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);location.reload()};nav.appendChild(s)}
 function start(){switcher();walk(document.body);document.title=t(document.title);
  if(I>=0)new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData"){var v=t(m.target.nodeValue);if(v!==m.target.nodeValue)m.target.nodeValue=v}else m.addedNodes.forEach(function(x){if(x.nodeType===3){var v=t(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}else if(x.nodeType===1)walk(x)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();

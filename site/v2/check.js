@@ -137,5 +137,10 @@ $("cf").onsubmit=async function(e){e.preventDefault();var b=$("csend");b.disable
  b.disabled=false;$("cmsg").textContent=ok?S.sent:S.senterr;if(ok)$("cf").reset()};
 // counts finished assessments (no answers are sent)
 function count(){if(location.protocol==="file:"||navigator.doNotTrack==="1")return;try{fetch("https://gfzqvaumziuiwfrwhhes.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:"v2-check-done",source:"direct",device:matchMedia("(max-width:760px)").matches?"mobile":"desktop"})}).catch(function(){})}catch(e){}}
-ask(true);
+// changing language reloads the page: keep the place and the answers for that one reload, in this tab only
+var F=["cs","cn","ce","ct","ht"];
+document.addEventListener("change",function(e){if(e.target.id!=="lang")return;try{sessionStorage.setItem("rgb_place",JSON.stringify({m:app.getAttribute("data-mode"),i:i,a:ans,p:pick,x:iss,k:area,y:scrollY,f:F.map(function(q){return $(q).value}),g:$("cg").checked,o:!$("cf").hidden}))}catch(x){}},true);
+var pl=null;try{pl=JSON.parse(sessionStorage.getItem("rgb_place"));sessionStorage.removeItem("rgb_place")}catch(e){}
+if(!pl)ask(true);else{ans=pl.a;pick=pl.p;iss=pl.x;i=pl.i;F.forEach(function(q,n){$(q).value=pl.f[n]});$("cg").checked=pl.g;$("cf").hidden=!pl.o;$("sport").setAttribute("aria-expanded",pl.o);
+ if(pl.m==="result"&&saved){result();setTimeout(function(){window.scrollTo(0,pl.y)},50)}else if(pl.m==="quiz")ask(true);else{issues();show(pl.k);if(pl.m!=="issues")$("igo").onclick()}}
 })();
