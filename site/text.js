@@ -254,25 +254,25 @@ window.RGB_TEXT={
   "whol": "Meet the three of us",
   "h1": "Sleep, Eat, Move, Repeat!",
   "sub": "One plan from three scientists. Tap a light to see what happens without it.",
-  "book": "Book the first session",
-  "chk": "Take the health assessment",
-  "how": "How it works",
+  "book": "Book a consultation",
+  "chk": "Start assessment",
+  "how": "3 easy steps",
   "s": [
    [
-    "Book an appointment",
-    "Pick a time for a video call with us.",
-    "Choose a time"
-   ],
-   [
-    "Complete our health assessment",
+    "Take the health assessment",
     "Ten quick questions on sleep, nutrition and movement. It takes 2 minutes and ends with a report you can keep.",
     "Start assessment"
    ],
    [
-    "Personalise your plan and track your goals",
-    "We adjust the plan with you. Your training plan and goals live in the BioScout app.",
+    "Make it yours and track your goals",
+    "Pick one thing from your report to work on. Set your goals and follow your training in the BioScout app.",
     "Track your goals",
     "Try the movement tools"
+   ],
+   [
+    "Book a consultation when you want help",
+    "Tell us what you need and pick a time for a video call with us.",
+    "Book a consultation"
    ]
   ],
   "priv": "Your answers stay on this device. We don't see them.",
@@ -688,25 +688,25 @@ window.RGB_TEXT={
   "whol": "Conheça-nos",
   "h1": "Comer, Dormir, Mexer, Repetir!",
   "sub": "Um plano feito por três cientistas. Toque numa luz para ver o que acontece sem ela.",
-  "book": "Marcar a primeira sessão",
-  "chk": "Fazer a avaliação de saúde",
-  "how": "Como funciona",
+  "book": "Marcar uma consulta",
+  "chk": "Começar a avaliação",
+  "how": "3 passos simples",
   "s": [
    [
-    "Marque uma consulta",
-    "Escolha uma hora para uma videochamada connosco.",
-    "Escolher horário"
-   ],
-   [
-    "Faça a nossa avaliação de saúde",
-    "Dez perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório que pode guardar.",
+    "Faça a avaliação de saúde",
+    "Dez perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório para guardar.",
     "Começar a avaliação"
    ],
    [
-    "Personalize o seu plano e acompanhe os seus objetivos",
-    "Ajustamos o plano consigo. O seu plano de treino e os seus objetivos ficam na aplicação BioScout.",
+    "Adapte-a a si e acompanhe os seus objetivos",
+    "Escolha no relatório uma coisa para trabalhar. Defina os seus objetivos e siga o treino na aplicação BioScout.",
     "Acompanhar os objetivos",
     "Experimentar as ferramentas de movimento"
+   ],
+   [
+    "Marque uma consulta quando quiser ajuda",
+    "Diga-nos do que precisa e escolha uma hora para uma videochamada connosco.",
+    "Marcar uma consulta"
    ]
   ],
   "priv": "As suas respostas ficam neste dispositivo. Nós não as vemos.",
@@ -1122,25 +1122,25 @@ window.RGB_TEXT={
   "whol": "Lernen Sie uns kennen",
   "h1": "Schlafen, Essen, Bewegen, Wiederholen!",
   "sub": "Ein Plan von drei Fachleuten. Tippen Sie ein Licht an: Was passiert ohne es?",
-  "book": "Ersten Termin buchen",
-  "chk": "Zum Gesundheitscheck",
-  "how": "So funktioniert's",
+  "book": "Beratung buchen",
+  "chk": "Check starten",
+  "how": "3 einfache Schritte",
   "s": [
    [
-    "Termin buchen",
-    "Wählen Sie eine Zeit für ein Videogespräch mit uns.",
-    "Uhrzeit wählen"
-   ],
-   [
-    "Unseren Gesundheitscheck machen",
-    "Zehn kurze Fragen zu Schlaf, Ernährung und Bewegung. Dauert 2 Minuten und endet mit einem Bericht zum Mitnehmen.",
+    "Machen Sie den Gesundheitscheck",
+    "Zehn kurze Fragen zu Schlaf, Ernährung und Bewegung. Das dauert 2 Minuten und endet mit einem Bericht zum Behalten.",
     "Check starten"
    ],
    [
-    "Plan anpassen und Ziele verfolgen",
-    "Wir passen den Plan mit Ihnen an. Trainingsplan und Ziele finden Sie in der App BioScout.",
+    "Anpassen und Ziele verfolgen",
+    "Wählen Sie aus dem Bericht eine Sache, an der Sie arbeiten möchten. Ziele und Training verfolgen Sie in der App BioScout.",
     "Ziele verfolgen",
     "Bewegungstools ausprobieren"
+   ],
+   [
+    "Beratung buchen, wenn Sie Hilfe möchten",
+    "Sagen Sie uns, was Sie brauchen, und wählen Sie eine Zeit für ein Videogespräch mit uns.",
+    "Beratung buchen"
    ]
   ],
   "priv": "Ihre Antworten bleiben auf diesem Gerät. Wir sehen sie nicht.",

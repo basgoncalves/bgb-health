@@ -1,57 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>var EMBED=window.top!==window.self&&/[?&]embed=1/.test(location.search);if(window.top!==window.self&&!EMBED){try{window.top.location.replace(location.href)}catch(e){}}if(EMBED)document.documentElement.classList.add("embed");</script>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../bgb-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../bgb-192.png"><meta name="theme-color" content="#2f7a55">
+<link rel="manifest" href="manifest.webmanifest?v=722eb7e0"><link rel="icon" href="../rgb-icon.svg?v=9ed114d4" type="image/svg+xml"><link rel="icon" href="../rgb-192.png?v=1a403a0d" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../rgb-192.png?v=1a403a0d"><meta name="apple-mobile-web-app-title" content="RGB Bookings"><meta name="theme-color" content="#0c0d11">
 <title>RGB Bookings</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#f4f7f4;--card:#fff;--fg:#17221c;--muted:#5b6a61;--line:#d9e2db;--accent:#2f7a55;--accent2:#e3f0e8;--warm:#c0663e;--bad:#b23a3a}
-@media (prefers-color-scheme:dark){:root{--bg:#111714;--card:#19211d;--fg:#e4ece6;--muted:#95a59b;--line:#2a3630;--accent:#5fbf8c;--accent2:#1f3329;--warm:#e08b62;--bad:#ec7a7a;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Work Sans",system-ui,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 48px}
-h1{font:600 1.6rem "Fraunces",Georgia,serif;margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.top a{color:var(--muted);font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-form{display:grid;gap:10px;max-width:360px}
-label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
-input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:600 .9rem inherit;font-family:inherit;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-.btn.small{padding:5px 12px;font-size:.8rem}
-.btn.bad{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.msg{font-size:.85rem;color:var(--muted);min-height:1.2em}
-.list{display:grid;gap:10px}
-.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
-.bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.bk .when{font-weight:600;font-variant-numeric:tabular-nums}
-.pill{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:999px;font-weight:600}
-.pending{background:#f6e3c9;color:#8a4a12}.confirmed{background:var(--accent2);color:var(--accent)}.cancelled{background:var(--line);color:var(--muted)}
-.bk .who{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
-.bk .goal{font-size:.88rem;border-left:3px solid var(--line);padding-left:8px}
-.empty{color:var(--muted);text-align:center;padding:30px}
-.tk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
-.tk div{background:var(--bg);border-radius:10px;padding:8px 10px}.tk b{display:block;font:600 1.2rem "Fraunces",Georgia,serif;font-variant-numeric:tabular-nums}.tk span{font-size:.75rem;color:var(--muted)}
+:root{color-scheme:dark;--bg:#0c0d11;--card:#15171d;--fg:#f4f5f7;--muted:#a9afba;--line:#343842;--r:#ff4b3e;--g:#1fd27a;--b:#5b8cff;--accent:var(--b);--warm:var(--r);--bad:#ff7a70;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f)}
+.w{max-width:860px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 56px max(18px,env(safe-area-inset-left,0px))}
+h1,h2{font-weight:720;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;margin:0}h1{font-size:26px}h2{font-size:24px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}.top a{color:var(--fg);text-underline-offset:3px;font-size:15px}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:46px;height:39px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+form{display:grid;gap:14px;max-width:400px}
+label{display:grid;gap:6px;font-weight:600}
+input:not([type=checkbox]),select{font:400 16px var(--f);color:var(--fg);background:var(--bg);border:1px solid #5b616e;border-radius:12px;padding:11px 12px}
+.btn{background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:99px;padding:11px 20px;font:650 16px/1.2 var(--f);cursor:pointer}
+.btn.ghost{background:none;color:var(--fg);border-color:#4a4f5b}.btn.small{padding:9px 16px;font-size:15px}.btn.bad{background:none;color:var(--bad);border-color:var(--bad)}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.msg{font-size:15px;color:var(--muted);min-height:1.2em;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}.tabs button{--k:var(--fg);font:650 16px/1.2 var(--f);background:none;color:var(--fg);border:2px solid var(--k);border-radius:99px;padding:11px 8px;cursor:pointer}
+.tabs button:nth-child(1){--k:var(--r)}.tabs button:nth-child(2){--k:var(--g)}.tabs button:nth-child(3){--k:var(--b)}.tabs button[aria-selected=true]{background:var(--k);color:#0c0d11}
+@media(max-width:600px){.tabs{grid-template-columns:1fr 1fr}}
+.list{display:grid;gap:12px}
+.bk{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:7px}
+.bk .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.bk .when{font-weight:720;font-size:19px;font-variant-numeric:tabular-nums}
+.pill{font-size:14px;font-weight:650;padding:3px 12px;border-radius:99px;border:1.5px solid}.pill::first-letter{text-transform:uppercase}
+.pending{color:#ffb35c}.confirmed{color:var(--g)}.cancelled{color:var(--muted)}
+.bk .who{color:var(--muted);font-size:15px;overflow-wrap:anywhere}.bk .goal{white-space:pre-wrap;overflow-wrap:anywhere}
+.sg{grid-template-columns:26px 1fr;gap:4px 12px;align-items:start}.sg input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--b)}.sg label{display:block;font-weight:400;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}.sg .who,.sg .bar{grid-column:2}
+.empty{color:var(--muted);padding:26px 0}
+.tk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 14px}.tk b{display:block;font-size:30px;font-weight:760;line-height:1.1;font-variant-numeric:tabular-nums}.tk span{font-size:14px;color:var(--muted)}
 @media(max-width:520px){.tk{grid-template-columns:repeat(2,1fr)}}
-.lg{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.tops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;font-size:.85rem}@media(max-width:520px){.tops{grid-template-columns:1fr}}
-.tops h4{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.tops .r{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-#rng{padding:5px 8px}
-.embed .top a{display:none}.embed .w{padding-top:12px}
+.lg{display:flex;gap:16px;font-size:14px;color:var(--muted);margin-top:6px}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;font-size:15px}@media(max-width:520px){.tops{grid-template-columns:1fr}}
+.tops h4{margin:0 0 6px;font-size:15px}.tops .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.embed .top a{display:none}.embed .w{padding-top:14px}
 </style></head><body>
 <div class="w">
-<div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="../bgb-icon.svg" alt="" width="32" height="32" style="border-radius:8px">RGB Bookings</h1><a href="../site/">← Client site</a></div>
+<header class="top"><div class="brand"><img src="../rgb-logo.svg?v=fcaefea8" alt=""><h1>RGB Bookings</h1></div><a href="../site/">Client site</a></header>
 
 <p class="msg" id="boot" role="status">Loading…</p>
 <div id="login" class="card" hidden>
  <form id="lf">
   <p class="msg" style="margin:0">Sign in with an approved RGB Health admin account.</p>
-  <button type="button" class="btn" id="gg" style="background:var(--card);color:var(--fg);border:1.5px solid var(--line)">Continue with Google</button>
+  <button type="button" class="btn ghost" id="gg">Continue with Google</button>
   <p class="msg" style="margin:0;text-align:center">or use email</p>
   <label for="le">Email<input id="le" type="email" required autocomplete="email"></label>
   <label for="lp">Password<input id="lp" type="password" required minlength="8" autocomplete="current-password"></label>
@@ -61,22 +57,19 @@ input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid 
 </div>
 
 <div id="app" hidden>
- <div class="bar">
-  <select id="flt" aria-label="Show"><option value="up">Upcoming</option><option value="all">All</option><option value="cancelled">Cancelled</option></select>
-  <button class="btn small ghost" id="rf">Refresh</button>
-  <button class="btn small" id="nt">Turn on notifications</button>
-  <button class="btn small ghost" id="lo">Sign out</button>
- </div>
-<section class="card" id="traffic" style="margin-bottom:14px">
-  <div class="bar" style="justify-content:space-between;margin:0 0 6px"><b>Site traffic</b><select id="rng" aria-label="Range"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></div>
+ <div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="book">Bookings</button><button role="tab" data-tab="req">Requests</button><button role="tab" data-tab="sug">Suggestions</button><button role="tab" data-tab="tra">Traffic</button></div>
+ <p class="msg" id="am" role="status"></p>
+ <section id="p-book"><div class="bar"><select id="flt" aria-label="Show"><option value="up">Upcoming</option><option value="all">All</option><option value="cancelled">Cancelled</option></select><button class="btn small ghost" id="rf">Refresh</button></div><div class="list" id="list"></div></section>
+ <section id="p-req" hidden><p class="msg">Sport-specific assessments people asked for.</p><div class="list" id="reqs"></div></section>
+ <section id="p-sug" hidden><p class="msg">Written by people testing the app. Tick the ones you want, copy them and paste them into the chat with Claude.</p>
+  <div class="bar"><select id="sf" aria-label="Show suggestions"><option value="new">Open</option><option value="done">Done</option></select><button class="btn small ghost" id="sall">Select all</button><button class="btn small" id="scp" disabled>Copy</button><button class="btn small ghost" id="sdn" disabled>Mark as done</button></div><div class="list" id="sugs"></div></section>
+ <section id="p-tra" hidden><div class="card" id="traffic">
+  <div class="bar" style="justify-content:space-between"><h2 style="margin:0">Site traffic</h2><select id="rng" aria-label="Range"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></div>
   <div class="tk" id="tk"></div>
   <svg id="tchart" viewBox="0 0 600 180" style="width:100%;height:auto;display:block" role="img" aria-label="Visits and bookings per day"></svg>
   <div class="lg"><span><i style="background:var(--accent)"></i>Visits</span><span><i style="background:var(--warm)"></i>Bookings</span></div>
-  <div class="tops" id="tops"></div>
- </section>
-  <div class="list" id="reqs" style="margin-bottom:14px"></div>
-  <p class="msg" id="am" role="status"></p>
- <div class="list" id="list"></div>
+  <div class="tops" id="tops"></div></div></section>
+ <div class="bar" style="margin-top:34px"><button class="btn small ghost" id="nt">Turn on notifications</button><button class="btn small ghost" id="lo">Sign out</button></div>
 </div>
 </div>
 <script>
@@ -111,11 +104,31 @@ $("rf").onclick=load;$("flt").onchange=load;
 
 // requests for a sport-specific assessment, sent from the end of the health assessment
 async function reqs(){const {data}=await db.from("contact_requests").select("*").eq("status","new").order("created_at",{ascending:false});
- $("reqs").innerHTML=(data||[]).map(r=>`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
+ count("req",(data||[]).length);$("reqs").innerHTML=!(data||[]).length?'<div class="empty">No open requests.</div>':data.map(r=>`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
   <div class="who">${esc(r.name)} · <span style="user-select:all">${esc(r.email)}</span> · ${fmt(r.created_at)}</div>
   ${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0"><button class="btn small" data-r="${r.id}">Answered</button></div></div>`).join("")}
 $("reqs").onclick=async e=>{const b=e.target.closest("[data-r]");if(!b)return;b.disabled=true;const {error}=await db.from("contact_requests").update({status:"done"}).eq("id",b.dataset.r);if(error)$("am").textContent="Couldn't update: "+error.message;reqs()};
-async function load(){reqs();$("am").textContent="Loading…";
+// tabs, with the number of open items
+const LAB={req:"Requests",sug:"Suggestions"};
+function count(k,n){document.querySelector(`[data-tab=${k}]`).textContent=LAB[k]+(n?` (${n})`:"")}
+function tab(k){document.querySelectorAll("#tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===k);$("p-"+b.dataset.tab).hidden=b.dataset.tab!==k});try{sessionStorage.setItem("rgb_tab",k)}catch(e){}}
+$("tabs").onclick=e=>{const k=e.target.dataset.tab;if(k){$("am").textContent="";tab(k)}};
+{let k="book";try{k=sessionStorage.getItem("rgb_tab")||k}catch(e){}tab($("p-"+k)?k:"book")}
+// suggestions from the floating button in the app
+let SG=[];const picked=new Set();
+async function sugs(){const st=$("sf").value,{data,error}=await db.from("suggestions").select("*").eq("status",st).order("created_at",{ascending:false}).limit(300);if(error||st!==$("sf").value)return;
+ SG=data;[...picked].forEach(i=>{if(!SG.some(x=>x.id===i))picked.delete(i)});
+ if(st==="new")count("sug",SG.length);
+ $("sugs").innerHTML=SG.length?SG.map(x=>`<div class="bk sg"><input type="checkbox" id="s-${x.id}" value="${x.id}" ${picked.has(x.id)?"checked":""}><label for="s-${x.id}">${esc(x.message)}</label><div class="who">${esc(x.page||"")} · ${esc(x.device||"")} · ${esc((x.lang||"").toUpperCase())} · ${fmt(x.created_at)}</div></div>`).join(""):`<div class="empty">${st==="new"?"No open suggestions.":"Nothing marked as done yet."}</div>`;pickState()}
+function pickState(){const n=picked.size;$("scp").disabled=$("sdn").disabled=!n;$("scp").textContent=n?`Copy ${n}`:"Copy";$("sall").hidden=!SG.length;$("sall").textContent=n&&n===SG.length?"Clear":"Select all";$("sdn").textContent=$("sf").value==="new"?"Mark as done":"Open again"}
+$("sugs").onchange=e=>{const i=e.target.value;e.target.checked?picked.add(i):picked.delete(i);pickState()};
+$("sall").onclick=()=>{const all=picked.size===SG.length;picked.clear();if(!all)SG.forEach(x=>picked.add(x.id));$("sugs").querySelectorAll("input").forEach(c=>c.checked=!all);pickState()};
+$("sf").onchange=()=>{picked.clear();sugs()};
+$("scp").onclick=async()=>{const L=SG.filter(x=>picked.has(x.id)),t="Suggestions from people testing RGB Health:\n"+L.map((x,k)=>`${k+1}. [${x.page||"?"}, ${x.device||"?"}, ${x.lang||"?"}, ${x.created_at.slice(0,10)}] ${x.message.replace(/\s+/g," ")}`).join("\n");
+ let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(x){}a.remove()}
+ $("am").textContent=ok?`Copied ${L.length}. Paste them into the chat.`:"Copying is blocked here. Open this page on its own and try again."};
+$("sdn").onclick=async()=>{const to=$("sf").value==="new"?"done":"new",{error}=await db.from("suggestions").update({status:to}).in("id",[...picked]);$("am").textContent=error?"Couldn't update: "+error.message:"Updated.";if(!error)picked.clear();sugs()};
+async function load(){reqs();sugs();$("am").textContent="Loading…";
  let q=db.from("bookings").select("*").order("start_at",{ascending:true});
  const f=$("flt").value;if(f==="up")q=q.gte("start_at",new Date(Date.now()-3600e3).toISOString()).neq("status","cancelled");if(f==="cancelled")q=q.eq("status","cancelled");
  const {data,error}=await q;
@@ -125,7 +138,8 @@ async function load(){reqs();$("am").textContent="Loading…";
   $("list").innerHTML=`<div class="empty">${ok?"No bookings here yet. New ones appear as soon as a client books.":"This account isn't on the RGB Health admin list, so bookings stay hidden."}</div>`;return}
  $("list").innerHTML=data.map(b=>`<div class="bk"><div class="h"><span class="when">${fmt(b.start_at)}</span><span class="pill ${b.status}">${b.status}</span></div>
   <div><b>${esc(NAMES[b.service_id]||b.service_id)}</b> · ${b.duration_min} min</div>
-  <div class="who">${esc(b.name)} · <span style="user-select:all">${esc(b.email)}</span></div>
+  <div class="who">${esc(b.name)} · <span style="user-select:all">${esc(b.email)}</span>${b.phone?` · <span style="user-select:all">${esc(b.phone)}</span>`:""}</div>
+  ${b.focus?`<div>About: ${esc(b.focus)}</div>`:""}
   ${b.goal?`<div class="goal">${esc(b.goal)}</div>`:""}
   <div class="bar" style="margin:4px 0 0">${b.status!=="confirmed"&&b.status!=="cancelled"?`<button class="btn small" data-id="${b.id}" data-s="confirmed">Confirm</button>`:""}${b.status!=="cancelled"?`<button class="btn small bad" data-id="${b.id}" data-s="cancelled">Cancel</button>`:`<button class="btn small ghost" data-id="${b.id}" data-s="pending">Restore</button>`}</div></div>`).join("")}
 $("list").onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;b.disabled=true;
@@ -156,11 +170,11 @@ async function traffic(){const days=+$("rng").value,since=new Date(Date.now()-da
  const tv=v.data.length,tb=(b.data||[]).length,mob=v.data.filter(r=>r.device==="mobile").length;
  $("tk").innerHTML=`<div><b>${tv}</b><span>Visits</span></div><div><b>${tb}</b><span>Bookings</span></div><div><b>${tv?(tb/tv*100).toFixed(1):0}%</b><span>Visit → booking</span></div><div><b>${tv?Math.round(mob/tv*100):0}%</b><span>On mobile</span></div>`;
  const W=600,H=180,L=30,B=22,T=10,max=Math.max(4,...Object.values(vc)),step=(W-L)/ds.length,y=n=>H-B-(H-B-T)*n/max;
- let g="";for(let t=0;t<=4;t++){const n=Math.round(max*t/4),yy=y(n);g+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--muted)">${n}</text>`}
+ let g="";for(let t=0;t<=4;t++){const n=Math.round(max*t/4),yy=y(n);g+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--muted)">${n}</text>`}
  const pts=ds.map((d,i)=>`${L+step*i+step/2},${y(vc[d])}`).join(" ");
  g+=`<polygon points="${L+step/2},${H-B} ${pts} ${L+step*(ds.length-.5)},${H-B}" fill="var(--accent)" opacity=".15"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`;
- ds.forEach((d,i)=>{if(bc[d])g+=`<rect x="${L+step*i+step*.2}" y="${y(bc[d])}" width="${Math.max(2,step*.6)}" height="${H-B-y(bc[d])}" fill="var(--warm)" rx="1.5"/>`;
-  const every=Math.ceil(ds.length/6);if(i%every===0)g+=`<text x="${L+step*i+step/2}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)">${d.slice(8)}.${d.slice(5,7)}</text>`});
+ ds.forEach((d,i)=>{if(bc[d])g+=`<rect x="${L+step*i+step*.2}" y="${y(bc[d])}" width="${Math.max(2,step*.6)}" height="${H-B-y(bc[d])}" fill="var(--warm)" rx="2"/>`;
+  const every=Math.ceil(ds.length/6);if(i%every===0)g+=`<text x="${L+step*i+step/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${d.slice(8)}.${d.slice(5,7)}</text>`});
  const last=ds[ds.length-1];g+=`<circle cx="${L+step*(ds.length-.5)}" cy="${y(vc[last])}" r="4" fill="var(--accent)"/>`;$("tchart").innerHTML=g;
  const top=(f,map)=>{const c={};v.data.forEach(r=>{const k=r[f]||"direct";c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`<div class="r"><span>${esc(map?map[k]||k:k)}</span><span>${n}</span></div>`).join("")||'<div class="r"><span>No visits yet</span><span></span></div>'};
  $("tops").innerHTML=`<div><h4>Top pages</h4>${top("page",PN)}</div><div><h4>Where visitors came from</h4>${top("source")}</div>`}
