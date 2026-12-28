@@ -128,6 +128,7 @@ function lib(){return window.jspdf?Promise.resolve():new Promise(function(y,n){v
 $("dl").onclick=async function(){var b=$("dl");b.disabled=true;b.textContent=S.dling;try{await lib();pdf();b.textContent=S.dl}catch(e){b.textContent=S.dlerr}b.disabled=false};
 function pdf(){var d=new jspdf.jsPDF({unit:"mm",format:"a4"}),C=[[207,56,43],[20,117,74],[35,79,198]],s=sum(saved.a),c=mix(s),y=22,X=18,W=174;
  function tx(t,x,yy,z,f,col,w){d.setFont("helvetica",f||"normal").setFontSize(z).setTextColor.apply(d,col||[20,22,26]);var l=w?d.splitTextToSize(t,w):[t];d.text(l,x,yy);return yy+l.length*z*.42}
+ d.setProperties({title:S.title,keywords:"rgbhealth:"+bsLink().split("#rgb=")[1]});   // read back by BioScout (src/rgbpdf.js)
  var G=[95,100,110];
  tx("RGB Health",X,y,11,"bold");tx(new Date(saved.t).toLocaleDateString(window.BGB_LOCALE||"en-GB",{day:"numeric",month:"long",year:"numeric"}),X,y+5.5,10,"",G);
  d.setFillColor(c[0],c[1],c[2]).setDrawColor(200,203,210).circle(174,32,17,"FD");
