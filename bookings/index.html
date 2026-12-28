@@ -74,6 +74,7 @@ input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid 
   <div class="lg"><span><i style="background:var(--accent)"></i>Visits</span><span><i style="background:var(--warm)"></i>Bookings</span></div>
   <div class="tops" id="tops"></div>
  </section>
+  <div class="list" id="reqs" style="margin-bottom:14px"></div>
   <p class="msg" id="am" role="status"></p>
  <div class="list" id="list"></div>
 </div>
@@ -108,7 +109,13 @@ $("gg").onclick=async()=>{$("lm").textContent="Opening Google…";
 $("lo").onclick=()=>db.auth.signOut();
 $("rf").onclick=load;$("flt").onchange=load;
 
-async function load(){$("am").textContent="Loading…";
+// requests for a sport-specific assessment, sent from the end of the health assessment
+async function reqs(){const {data}=await db.from("contact_requests").select("*").eq("status","new").order("created_at",{ascending:false});
+ $("reqs").innerHTML=(data||[]).map(r=>`<div class="bk"><div class="h"><span class="when">${esc(r.sport)}</span><span class="pill pending">sport request</span></div>
+  <div class="who">${esc(r.name)} · <span style="user-select:all">${esc(r.email)}</span> · ${fmt(r.created_at)}</div>
+  ${r.message?`<div class="goal">${esc(r.message)}</div>`:""}<div class="bar" style="margin:4px 0 0"><button class="btn small" data-r="${r.id}">Answered</button></div></div>`).join("")}
+$("reqs").onclick=async e=>{const b=e.target.closest("[data-r]");if(!b)return;b.disabled=true;const {error}=await db.from("contact_requests").update({status:"done"}).eq("id",b.dataset.r);if(error)$("am").textContent="Couldn't update: "+error.message;reqs()};
+async function load(){reqs();$("am").textContent="Loading…";
  let q=db.from("bookings").select("*").order("start_at",{ascending:true});
  const f=$("flt").value;if(f==="up")q=q.gte("start_at",new Date(Date.now()-3600e3).toISOString()).neq("status","cancelled");if(f==="cancelled")q=q.eq("status","cancelled");
  const {data,error}=await q;

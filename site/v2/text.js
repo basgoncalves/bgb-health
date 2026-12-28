@@ -331,7 +331,6 @@ window.RGB_TEXT={
   ],
   "long": "If you sleep long and still feel tired, mention it to a doctor.",
   "cam": "Camera check",
-  "est": "Estimates from one camera. Use them to compare with yourself later.",
   "dl": "Download my report",
   "dling": "Preparing…",
   "dlerr": "The download didn't work. Try again.",
@@ -402,12 +401,35 @@ window.RGB_TEXT={
   ],
   "ref": "Reference",
   "to": "to",
-  "src": "References: depth, usual range in healthy adults (BioScout). Knee load, bodyweight squats (Glitsch et al. 2022). Power, standing up fast from a chair at 18 to 29 years (Campitelli et al.).",
   "pre": "",
   "iah": "",
   "hurt": "Skip anything that hurts.",
   "slow": "Your phone was too slow to measure this.",
-  "ten": "10 of 10"
+  "ten": "10 of 10",
+  "srct": "Reference values",
+  "prot": "Protein",
+  "rt": [
+   "Sleep per night",
+   "Protein-rich food"
+  ],
+  "rr": [
+   "7 to 9 hours",
+   "2 to 3 times a day (0.83 g per kg of body weight)"
+  ],
+  "sport": "Get a sport-specific assessment",
+  "cfh": "Tell us about your sport",
+  "cfp": "We reply by email. Your assessment answers are not sent.",
+  "cl": [
+   "Your sport",
+   "Name",
+   "Email",
+   "What do you want to work on? (optional)"
+  ],
+  "cg": "You may use these details to reply to me.",
+  "csend": "Send",
+  "sending": "Sending…",
+  "sent": "Sent. We'll reply by email.",
+  "senterr": "That didn't send. Check your connection and try again."
  },
  "pt": {
   "n": [
@@ -740,7 +762,6 @@ window.RGB_TEXT={
   ],
   "long": "Se dorme muito e continua com cansaço, fale com um médico.",
   "cam": "Teste com a câmara",
-  "est": "Estimativas com uma só câmara. Servem para se comparar consigo mais tarde.",
   "dl": "Descarregar o relatório",
   "dling": "A preparar…",
   "dlerr": "O download falhou. Tente de novo.",
@@ -811,12 +832,35 @@ window.RGB_TEXT={
   ],
   "ref": "Referência",
   "to": "a",
-  "src": "Referências: profundidade, intervalo habitual em adultos saudáveis (BioScout). Carga no joelho, agachamentos sem peso (Glitsch et al. 2022). Potência, levantar-se depressa de uma cadeira aos 18 a 29 anos (Campitelli et al.).",
   "pre": "",
   "iah": "",
   "hurt": "Salte tudo o que doer.",
   "slow": "O seu telemóvel foi demasiado lento para medir isto.",
-  "ten": "10 de 10"
+  "ten": "10 de 10",
+  "srct": "Valores de referência",
+  "prot": "Proteína",
+  "rt": [
+   "Sono por noite",
+   "Alimentos com proteína"
+  ],
+  "rr": [
+   "7 a 9 horas",
+   "2 a 3 vezes por dia (0,83 g por kg de peso)"
+  ],
+  "sport": "Pedir uma avaliação para o meu desporto",
+  "cfh": "Fale-nos do seu desporto",
+  "cfp": "Respondemos por email. As respostas da avaliação não são enviadas.",
+  "cl": [
+   "O seu desporto",
+   "Nome",
+   "Email",
+   "O que quer trabalhar? (opcional)"
+  ],
+  "cg": "Podem usar estes dados para me responder.",
+  "csend": "Enviar",
+  "sending": "A enviar…",
+  "sent": "Enviado. Respondemos por email.",
+  "senterr": "Não foi enviado. Verifique a ligação e tente de novo."
  },
  "de": {
   "n": [
@@ -1149,7 +1193,6 @@ window.RGB_TEXT={
   ],
   "long": "Wenn Sie lange schlafen und trotzdem müde sind, sprechen Sie es ärztlich an.",
   "cam": "Kameratest",
-  "est": "Schätzungen mit einer Kamera. Damit können Sie sich später mit sich selbst vergleichen.",
   "dl": "Bericht herunterladen",
   "dling": "Wird vorbereitet…",
   "dlerr": "Der Download hat nicht geklappt. Bitte noch einmal versuchen.",
@@ -1220,11 +1263,34 @@ window.RGB_TEXT={
   ],
   "ref": "Referenz",
   "to": "bis",
-  "src": "Referenzen: Tiefe, üblicher Bereich bei gesunden Erwachsenen (BioScout). Kniebelastung, Kniebeugen ohne Gewicht (Glitsch et al. 2022). Leistung, schnelles Aufstehen vom Sessel mit 18 bis 29 Jahren (Campitelli et al.).",
   "pre": "Schmerzen: ",
   "iah": ": Schmerzen",
   "hurt": "Lassen Sie alles aus, was wehtut.",
   "slow": "Ihr Handy war dafür zu langsam.",
-  "ten": "10 von 10"
+  "ten": "10 von 10",
+  "srct": "Referenzwerte",
+  "prot": "Eiweiß",
+  "rt": [
+   "Schlaf pro Nacht",
+   "Eiweißreiches Essen"
+  ],
+  "rr": [
+   "7 bis 9 Stunden",
+   "2- bis 3-mal am Tag (0,83 g pro kg Körpergewicht)"
+  ],
+  "sport": "Analyse für meine Sportart anfragen",
+  "cfh": "Erzählen Sie uns von Ihrer Sportart",
+  "cfp": "Wir antworten per E-Mail. Ihre Antworten aus dem Check werden nicht mitgeschickt.",
+  "cl": [
+   "Ihre Sportart",
+   "Name",
+   "E-Mail",
+   "Woran möchten Sie arbeiten? (freiwillig)"
+  ],
+  "cg": "Sie dürfen diese Daten verwenden, um mir zu antworten.",
+  "csend": "Senden",
+  "sending": "Wird gesendet…",
+  "sent": "Gesendet. Wir antworten per E-Mail.",
+  "senterr": "Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal."
  }
 }[window.BGB_LANG||"en"];

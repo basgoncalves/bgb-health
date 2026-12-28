@@ -124,3 +124,9 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 @media(max-width:760px){header .w{flex-wrap:wrap}#getapp{order:3;flex:1 0 100%;padding:12px 18px}.getapp header .topnav{margin-right:0}.getapp header .w{padding-bottom:6px}
 .getapp [data-mode=hero] #lights{width:min(100%,40vh,350px)}.getapp #hero h1{margin:8px 0 12px}}
 @media(max-width:760px) and (max-height:740px){.getapp [data-mode=hero] #lights{width:min(100%,33vh);min-width:210px}}
+
+.scale s{position:absolute;top:-5px;height:20px;box-sizing:border-box;border:2.5px solid var(--ink);border-radius:7px;min-width:8px}#areas .scale i{background:var(--k)}
+.rng{margin-top:16px}#areas .rv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0 0 4px;font-weight:600}.rv b{font-size:21px;font-weight:760;color:var(--k);text-align:right}#areas .ref{font-weight:600;font-size:14.5px;margin:0}
+#srcs{border-top:1px solid var(--rule);padding-top:14px;margin:6px 0 20px}
+#sport{background:none;font:650 17px/1.2 var(--f);cursor:pointer;margin-top:18px;display:block}#cf{margin:26px 0 8px;padding:22px;background:#15171d;border-radius:20px}#cf h2{font-size:25px;margin:0}#cf p{margin:0}#cf input:not([type=checkbox]),#cf textarea{border-radius:12px;border-color:#5b616e;background:#0c0d11}#cf .btn{border-radius:99px}#cmsg:empty{display:none}
+@media(max-width:760px){#sport{width:100%}}
