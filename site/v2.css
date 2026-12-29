@@ -191,3 +191,4 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 .prop{padding-block:8px 48px}.prop h1{max-width:17ch;margin:18px 0 0}.prop .share{max-width:620px;margin:8px 0 36px}.why{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}.why li{border-top:4px solid var(--k);padding-top:16px}.why h2{font-size:23px;margin:0 0 8px}.why p{margin:0;color:var(--soft);line-height:1.45}.prop #cf{max-width:620px;margin:0}
 footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}footer .fl a{color:var(--ink);font-weight:600;padding:8px 0}
 @media(max-width:760px){.pros .w,.why{grid-template-columns:1fr}.prop .big{min-height:0}.pros .pill{display:block;text-align:center}}
+.prow .p a{text-underline-offset:4px}#q{scroll-margin-top:130px}.prow small{grid-column:1/-1}
