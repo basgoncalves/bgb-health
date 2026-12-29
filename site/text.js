@@ -1324,7 +1324,7 @@ window.RGB_TEXT={
    "h": "Arbeiten Sie im Gesundheitsbereich?",
    "p": "Kommen Sie zu RGB Health. Wir bringen Sie mit Menschen zusammen, die genau Ihre Hilfe brauchen.",
    "b": "Als Fachperson mitmachen",
-   "keep": "Sie behalten 90 % oder mehr",
+   "keep": "Für Sie: mind. 90 %",
    "we": "Wir: bis 10 %",
    "h1": "Machen Sie, was Sie gut können. Wir bringen die Kunden.",
    "sub": "Für Physiotherapie, Diätologie, Psychologie, Training und andere Gesundheitsberufe.",
