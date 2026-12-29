@@ -190,3 +190,4 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}footer .fl a{color:var(--ink);font-weight:600;padding:8px 0}
 @media(max-width:760px){.pros .w,.why{grid-template-columns:1fr}.prop .big{min-height:0}.pros .pill{display:block;text-align:center}}
 .prow .p a{text-underline-offset:4px}#q{scroll-margin-top:130px}.prow small{grid-column:1/-1}
+#offl{margin:0;padding:10px 18px;background:#ffb35c;color:#0c0d11;font-weight:600;font-size:15px;line-height:1.35;text-align:center}
