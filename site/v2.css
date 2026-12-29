@@ -158,3 +158,13 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 #slots{max-width:520px}#book .slot{border-radius:99px;border:2px solid var(--b);padding:12px 2px}#book .slot:hover{background:var(--b);color:#0c0d11}
 #types{margin-top:20px}#types .s{grid-template-columns:1fr}#types .wh{font-size:15px}.when{font-weight:650;font-size:19px;margin:0 0 6px}
 .prow{display:grid;grid-template-columns:1fr auto;gap:2px 20px;border-top:1px solid var(--rule);padding:16px 0}.prow:last-child{border-bottom:1px solid var(--rule)}.prow b{font-size:19px}.prow small{font-size:16px;color:var(--soft);grid-column:1}.prow .p{font-weight:700;font-size:19px;white-space:nowrap}
+
+/* home: the walk from Day 1 to Day 30, and the finger that shows the circles can be tapped */
+#me b{white-space:nowrap}#me.trip b{font-variant-numeric:tabular-nums;margin-inline:-60%}
+#taph{margin:18px 0 0;font-size:16px;color:var(--soft)}#taph+.big{margin-top:8px}@media(max-width:760px){#taph{margin:4px 0 0}}
+#finger{position:absolute;z-index:3;width:0;height:0;pointer-events:none;opacity:0}#finger.go{animation:fin 2.500s both}
+#finger svg{position:absolute;left:-14px;top:-4px;width:38px;height:48px;fill:#fff;stroke:#0c0d11;stroke-width:2.200;stroke-linejoin:round;transform-origin:35% 10%}#finger.go svg{animation:press 2.500s both}
+#finger i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;box-sizing:border-box;border-radius:50%;border:3px solid #fff;opacity:0}#finger.go i{animation:ring .7s .7s ease-out}
+@keyframes fin{0%{opacity:0;translate:14px 26px}18%{opacity:1}26%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 10px}}
+@keyframes press{0%,24%{transform:none}30%{transform:scale(.82)}40%,100%{transform:none}}
+@keyframes ring{from{opacity:.95;transform:scale(.25)}to{opacity:0;transform:scale(1.35)}}
