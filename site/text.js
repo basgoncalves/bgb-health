@@ -348,10 +348,8 @@ window.RGB_TEXT={
   "me": "YOU",
   "pro": {
    "h": "Are you a health professional?",
-   "p": "Join RGB Health and we connect you with clients who need what you do.",
+   "p": "Increase your client reach and work with other professionals in sleep, nutrition and movement.",
    "b": "Join as a professional",
-   "keep": "You keep 90% or more",
-   "we": "Us: 10% at most",
    "h1": "Do what you're good at. We connect you with clients.",
    "sub": "For physiotherapists, dietitians, psychologists, coaches and other health professionals.",
    "c": [
@@ -360,8 +358,8 @@ window.RGB_TEXT={
      "People take our health assessment and see which area needs work. We point them to the professional who can help."
     ],
     [
-     "A fair share",
-     "You keep 90% or more of every session. Our share is 5 to 10%, never more."
+     "Work with other professionals",
+     "Sleep, nutrition and movement work best together. Share clients and learn from colleagues in the other areas."
     ],
     [
      "Train with us",
@@ -835,10 +833,8 @@ window.RGB_TEXT={
   "me": "TU",
   "pro": {
    "h": "É profissional de saúde?",
-   "p": "Junte-se à RGB Health e nós ligamo-lo a clientes que precisam do que faz.",
+   "p": "Chegue a mais clientes e trabalhe com outros profissionais do sono, da nutrição e do movimento.",
    "b": "Juntar-me como profissional",
-   "keep": "Fica com 90% ou mais",
-   "we": "Nós: 10% no máximo",
    "h1": "Faça o que sabe. Nós trazemos os clientes.",
    "sub": "Para fisioterapeutas, nutricionistas, psicólogos, treinadores e outros profissionais de saúde.",
    "c": [
@@ -847,8 +843,8 @@ window.RGB_TEXT={
      "As pessoas fazem a nossa avaliação de saúde e veem que área precisa de atenção. Nós indicamos o profissional que pode ajudar."
     ],
     [
-     "Uma parte justa",
-     "Fica com 90% ou mais de cada sessão. A nossa parte é de 5 a 10%, nunca mais."
+     "Trabalhar com outros profissionais",
+     "Sono, nutrição e movimento funcionam melhor juntos. Partilhe clientes e aprenda com colegas das outras áreas."
     ],
     [
      "Formação connosco",
@@ -1322,10 +1318,8 @@ window.RGB_TEXT={
   "me": "DU",
   "pro": {
    "h": "Arbeiten Sie im Gesundheitsbereich?",
-   "p": "Kommen Sie zu RGB Health. Wir bringen Sie mit Menschen zusammen, die genau Ihre Hilfe brauchen.",
+   "p": "Erreichen Sie mehr Kunden und arbeiten Sie mit anderen Fachleuten für Schlaf, Ernährung und Bewegung zusammen.",
    "b": "Als Fachperson mitmachen",
-   "keep": "Für Sie: mind. 90 %",
-   "we": "Wir: bis 10 %",
    "h1": "Machen Sie, was Sie gut können. Wir bringen die Kunden.",
    "sub": "Für Physiotherapie, Diätologie, Psychologie, Training und andere Gesundheitsberufe.",
    "c": [
@@ -1334,8 +1328,8 @@ window.RGB_TEXT={
      "Menschen machen unseren Gesundheits-Check und sehen, welcher Bereich Hilfe braucht. Wir zeigen ihnen, wer helfen kann."
     ],
     [
-     "Ein fairer Anteil",
-     "Sie behalten 90 % oder mehr von jedem Termin. Unser Anteil liegt bei 5 bis 10 %, nie darüber."
+     "Mit anderen Fachleuten arbeiten",
+     "Schlaf, Ernährung und Bewegung wirken am besten zusammen. Betreuen Sie Kunden gemeinsam und lernen Sie von anderen Fachrichtungen."
     ],
     [
      "Schulungen bei uns",

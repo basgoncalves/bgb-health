@@ -185,10 +185,8 @@ form .check{grid-template-columns:24px 1fr;font-weight:400;align-items:start}.ch
 @media(max-width:760px){#addcam,#addvid{width:100%;margin:0 0 10px}#offer #vnote{margin-top:0}}
 
 /* for professionals */
-.pros{border-top:1px solid var(--rule)}.pros .w{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:center}.pros h2{margin:0 0 12px}.pros p{margin:0;color:var(--soft);font-size:18px;line-height:1.45}.pros .pill{--k:var(--ink);margin-top:22px}
-.bar90{display:flex;gap:4px;height:26px}.bar90 i{flex:9;border-radius:99px 5px 5px 99px;background:linear-gradient(90deg,var(--r),var(--g) 50%,var(--b))}.bar90 u{flex:1;border-radius:5px 99px 99px 5px;background:#4a4f5c}
-.share p{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:10px 0 0!important;font-size:15px!important;color:var(--soft)}.share b{font-size:19px;color:var(--ink);white-space:nowrap}.share span{white-space:nowrap}.share p{max-width:none!important;gap:10px!important}
-.prop{padding-block:8px 48px}.prop h1{max-width:17ch;margin:18px 0 0}.prop .share{max-width:620px;margin:8px 0 36px}.why{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}.why li{border-top:4px solid var(--k);padding-top:16px}.why h2{font-size:23px;margin:0 0 8px}.why p{margin:0;color:var(--soft);line-height:1.45}.prop #cf{max-width:620px;margin:0}
+.pros{border-top:1px solid var(--rule)}.pros .w{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:center}.pros h2{margin:0 0 12px}.pros p{margin:0;color:var(--soft);font-size:18px;line-height:1.45}.pros .pill{--k:var(--ink)}
+.prop{padding-block:8px 48px}.prop h1{max-width:17ch;margin:18px 0 0}.why{list-style:none;padding:0;margin:32px 0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}.why li{border-top:4px solid var(--k);padding-top:16px}.why h2{font-size:23px;margin:0 0 8px}.why p{margin:0;color:var(--soft);line-height:1.45}.prop #cf{max-width:620px;margin:0}
 footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}footer .fl a{color:var(--ink);font-weight:600;padding:8px 0}
 @media(max-width:760px){.pros .w,.why{grid-template-columns:1fr}.prop .big{min-height:0}.pros .pill{display:block;text-align:center}}
 .prow .p a{text-underline-offset:4px}#q{scroll-margin-top:130px}.prow small{grid-column:1/-1}
