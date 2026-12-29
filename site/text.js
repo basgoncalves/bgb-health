@@ -346,6 +346,43 @@ window.RGB_TEXT={
   "file": "RGB-Health-report",
   "tq": "Health assessment",
   "me": "YOU",
+  "pro": {
+   "h": "Are you a health professional?",
+   "p": "Join RGB Health and we connect you with clients who need what you do.",
+   "b": "Join as a professional",
+   "keep": "You keep 90% or more",
+   "we": "Us: 10% at most",
+   "h1": "Do what you're good at. We connect you with clients.",
+   "sub": "For physiotherapists, dietitians, psychologists, coaches and other health professionals.",
+   "c": [
+    [
+     "Clients who fit",
+     "People take our health assessment and see which area needs work. We point them to the professional who can help."
+    ],
+    [
+     "A fair share",
+     "You keep 90% or more of every session. Our share is 5 to 10%, never more."
+    ],
+    [
+     "Train with us",
+     "Learn to use our health assessment and movement tools with your own clients."
+    ]
+   ],
+   "fh": "Tell us about you",
+   "fp": "We are building the first group now. We read every message and reply by email.",
+   "l": [
+    "What do you do?",
+    "Name",
+    "Email",
+    "Your qualification or licence, country and languages"
+   ],
+   "e": "For example: physiotherapist",
+   "g": "You may use these details to reply to me.",
+   "s": "Send",
+   "ok": "Thank you. We'll reply by email.",
+   "team": "Meet the team",
+   "nav": "For professionals"
+  },
   "tips": "Tips for you",
   "hr": "Healthy adults",
   "abt": "About these numbers",
@@ -796,6 +833,43 @@ window.RGB_TEXT={
   "file": "RGB-Health-relatorio",
   "tq": "Avaliação de saúde",
   "me": "TU",
+  "pro": {
+   "h": "É profissional de saúde?",
+   "p": "Junte-se à RGB Health e nós ligamo-lo a clientes que precisam do que faz.",
+   "b": "Juntar-me como profissional",
+   "keep": "Fica com 90% ou mais",
+   "we": "Nós: 10% no máximo",
+   "h1": "Faça o que sabe. Nós trazemos os clientes.",
+   "sub": "Para fisioterapeutas, nutricionistas, psicólogos, treinadores e outros profissionais de saúde.",
+   "c": [
+    [
+     "Clientes certos para si",
+     "As pessoas fazem a nossa avaliação de saúde e veem que área precisa de atenção. Nós indicamos o profissional que pode ajudar."
+    ],
+    [
+     "Uma parte justa",
+     "Fica com 90% ou mais de cada sessão. A nossa parte é de 5 a 10%, nunca mais."
+    ],
+    [
+     "Formação connosco",
+     "Aprenda a usar a nossa avaliação e as ferramentas de movimento com os seus clientes."
+    ]
+   ],
+   "fh": "Fale-nos de si",
+   "fp": "Estamos a formar o primeiro grupo. Lemos todas as mensagens e respondemos por email.",
+   "l": [
+    "O que faz?",
+    "Nome",
+    "Email",
+    "A sua formação ou cédula profissional, país e línguas"
+   ],
+   "e": "Por exemplo: fisioterapeuta",
+   "g": "Podem usar estes dados para me responder.",
+   "s": "Enviar",
+   "ok": "Obrigado. Respondemos por email.",
+   "team": "Conheça a equipa",
+   "nav": "Para profissionais"
+  },
   "tips": "Dicas para si",
   "hr": "Adultos saudáveis",
   "abt": "Sobre estes números",
@@ -1246,6 +1320,43 @@ window.RGB_TEXT={
   "file": "RGB-Health-Bericht",
   "tq": "Gesundheitscheck",
   "me": "DU",
+  "pro": {
+   "h": "Arbeiten Sie im Gesundheitsbereich?",
+   "p": "Kommen Sie zu RGB Health. Wir bringen Sie mit Menschen zusammen, die genau Ihre Hilfe brauchen.",
+   "b": "Als Fachperson mitmachen",
+   "keep": "Sie behalten 90 % oder mehr",
+   "we": "Wir: bis 10 %",
+   "h1": "Machen Sie, was Sie gut können. Wir bringen die Kunden.",
+   "sub": "Für Physiotherapie, Diätologie, Psychologie, Training und andere Gesundheitsberufe.",
+   "c": [
+    [
+     "Kunden, die zu Ihnen passen",
+     "Menschen machen unseren Gesundheits-Check und sehen, welcher Bereich Hilfe braucht. Wir zeigen ihnen, wer helfen kann."
+    ],
+    [
+     "Ein fairer Anteil",
+     "Sie behalten 90 % oder mehr von jedem Termin. Unser Anteil liegt bei 5 bis 10 %, nie darüber."
+    ],
+    [
+     "Schulungen bei uns",
+     "Lernen Sie, unseren Check und die Bewegungstools mit Ihren eigenen Kunden zu nutzen."
+    ]
+   ],
+   "fh": "Erzählen Sie uns von sich",
+   "fp": "Wir bauen gerade die erste Gruppe auf. Wir lesen jede Nachricht und antworten per E-Mail.",
+   "l": [
+    "Was machen Sie beruflich?",
+    "Name",
+    "E-Mail",
+    "Ihre Ausbildung oder Berufsberechtigung, Land und Sprachen"
+   ],
+   "e": "Zum Beispiel: Physiotherapeutin",
+   "g": "Sie dürfen diese Angaben verwenden, um mir zu antworten.",
+   "s": "Senden",
+   "ok": "Danke. Wir antworten per E-Mail.",
+   "team": "Unser Team",
+   "nav": "Für Fachleute"
+  },
   "tips": "Tipps für Sie",
   "hr": "Gesunde Erwachsene",
   "abt": "Zu diesen Zahlen",
