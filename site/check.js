@@ -1,7 +1,7 @@
-/* Health assessment: nine questions, an optional squat check with the camera, and a report as a PDF.
+/* Health assessment: one page of questions per area, one page of complaints, an optional squat check with the camera, and a report as a PDF.
    Answers are kept only in this browser. The camera picture is analysed here and never stored or sent. */
 (function(){
-var S=window.RGB_TEXT,$=function(i){return document.getElementById(i)},app=$("app"),st=$("lights"),L=[].slice.call(st.querySelectorAll(".l")),ans=[],pick=[],iss=[[],[],[]],area=0,i=0,KEY="rgb_check3",saved=null;
+var S=window.RGB_TEXT,$=function(i){return document.getElementById(i)},app=$("app"),st=$("lights"),L=[].slice.call(st.querySelectorAll(".l")),ans=[],pick=[],meal=null,iss=[[],[],[]],i=0,KEY="rgb_check3",saved=null;
 document.querySelectorAll("[data-t]").forEach(function(e){var v=e.getAttribute("data-t").split(".").reduce(function(a,k){return a[k]},S);if(typeof v==="string")e.textContent=v});
 document.title=S.tq+" · RGB Health";
 try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.a&&o.a.length===9)saved=o}catch(e){}
@@ -20,32 +20,34 @@ function name(c){var M=Math.max.apply(0,c),m=Math.min.apply(0,c),d=M-m;if(d/M<.2
  var h=M===c[0]?((c[1]-c[2])/d+6)%6:M===c[1]?(c[2]-c[0])/d+2:(c[0]-c[1])/d+4;h*=60;
  return h<14||h>=345?"red":h<44?"orange":h<72?"yellow":h<155?"green":h<200?"cyan":h<250?"blue":h<290?"violet":"pink"}
 function mode(m,f){app.setAttribute("data-mode",m);["quiz","issues","offer","cam","result"].forEach(function(k){$(k).hidden=k!==m});if(f){$(f).focus({preventScroll:true});window.scrollTo(0,0)}}
-// questions
-function ask(first){var q=S.q[i],b=$("opts");$("num").textContent=(i+1)+" "+S.of+" 10";$("num").className="k"+i%3;$("qh").textContent=q[0];b.textContent="";st.classList.remove("one");
- $("back").hidden=i===0;$("last").hidden=!(i===0&&saved);
- L.forEach(function(l){l.disabled=true;l.removeAttribute("aria-pressed")});
- q.slice(1).forEach(function(o,n){var e=document.createElement("button");e.type="button";e.className="opt k"+i%3;e.textContent=o[0];if(pick[i]===n)e.classList.add("was");
-  e.onclick=function(){if(b.dataset.busy)return;b.dataset.busy=1;e.classList.add("hit");ans[i]=o[1];pick[i]=n;lit(ans);setTimeout(function(){delete b.dataset.busy;i++;i<9?ask():issues()},300)};b.appendChild(e)});
+// one page per area. Question k belongs to area k%3; "M" is the number of meals: asked and reported, not scored
+var ORD=[[0,3,6],["M",4,1,7],[2,5,8]];
+function ask(first){var b=$("opts");$("num").textContent=(i+1)+" "+S.of+" 4";$("num").className="k"+i;$("qh").textContent=S.n[i];b.textContent="";b.className="k"+i;st.classList.remove("one");
+ $("back").hidden=i===0;$("last").hidden=!(i===0&&saved);L.forEach(function(l){l.disabled=true;l.removeAttribute("aria-pressed")});
+ ORD[i].forEach(function(k){var M=k==="M",q=M?S.mq:S.q[k],f=el("fieldset","qq"),d=el("div","qo"),m=el("p","miss");f.appendChild(el("legend","",q[0]));m.setAttribute("role","alert");
+  q.slice(1).forEach(function(o,n){var l=el("label"),r=el("input");r.type="radio";r.name="q"+k;r.checked=(M?meal:pick[k])===n;
+   r.onchange=function(){if(M)meal=n;else{ans[k]=o[1];pick[k]=n}m.textContent="";lit(ans)};l.appendChild(r);l.appendChild(el("span","",M?o:o[0]));d.appendChild(l)});
+  f.appendChild(d);f.appendChild(m);b.appendChild(f)});
  lit(ans);mode("quiz",first?null:"qh")}
+$("qgo").onclick=function(){var no=[].filter.call($("opts").children,function(f){var x=!f.querySelector("input:checked");f.lastChild.textContent=x?S.miss:"";return x})[0];
+ if(no){no.querySelector("input").focus({preventScroll:true});no.scrollIntoView({block:"center"});return}i++;i<3?ask():issues()};
 $("back").onclick=function(){if(i>0){i--;ask()}};
 $("last").onclick=function(){result()};
 $("skip").onclick=function(){finish(null)};
-$("again").onclick=function(){ans=[];pick=[];iss=[[],[],[]];i=0;ask()};
-// question 10: the circles become the menu, one list of complaints per area
-function issues(){st.classList.remove("one");mode("issues","ih");L.forEach(function(l,k){l.disabled=false});show(0)}
-function show(k){area=k;glow([0,1,2].map(function(j){return j===k?1:.42}));var tb=$("tabs");if(!tb.firstChild)S.n.forEach(function(n,j){var b=el("button","k"+j),s=el("span","",n);b.type="button";b.appendChild(s);b.appendChild(el("em"));b.onclick=function(){show(j)};tb.appendChild(b)});[].forEach.call(tb.children,function(b,j){b.setAttribute("aria-pressed",j===k)});var u=$("chips");u.textContent="";u.className="k"+k;$("ia").textContent=S.n[k]+(k===2?S.iah:"");$("ia").className="sr";
- L.forEach(function(l,j){l.setAttribute("aria-pressed",j===k)});badge();
- S.iss[k].forEach(function(x,n){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x;b.setAttribute("aria-pressed",iss[k].indexOf(n)>=0);
-  b.onclick=function(){var p=iss[k].indexOf(n);p<0?iss[k].push(n):iss[k].splice(p,1);b.setAttribute("aria-pressed",p<0);badge()};u.appendChild(b)})}
-function badge(){[].forEach.call($("tabs").children,function(b,j){b.lastChild.textContent=iss[j].length||""})}
-L.forEach(function(l,k){l.onclick=function(){show(k)}});
-$("iback").onclick=function(){i=8;ask()};
+$("again").onclick=function(){ans=[];pick=[];meal=null;iss=[[],[],[]];i=0;ask()};
+// last page: what bothers you, all three areas together
+function issues(){st.classList.remove("one");var u=$("chips");u.textContent="";lit(ans);
+ S.iss.forEach(function(list,k){var g=el("div","ig k"+k),h=el("h3","",S.n[k]),d=el("div","ic");h.id="ig"+k;g.setAttribute("role","group");g.setAttribute("aria-labelledby",h.id);g.appendChild(h);
+  list.forEach(function(x,n){var b=el("button","chip",x);b.type="button";b.setAttribute("aria-pressed",iss[k].indexOf(n)>=0);
+   b.onclick=function(){var p=iss[k].indexOf(n);p<0?iss[k].push(n):iss[k].splice(p,1);b.setAttribute("aria-pressed",p<0)};d.appendChild(b)});g.appendChild(d);u.appendChild(g)});
+ mode("issues","ih")}
+$("iback").onclick=function(){i=2;ask()};
 $("igo").onclick=function(){$("cw2").hidden=!iss[2].length;lit(ans);L.forEach(function(l){l.disabled=true;l.removeAttribute("aria-pressed")});mode("offer","oh")};
-function finish(cam){saved={a:ans.slice(),j:pick[8],x:iss,cam:cam,t:Date.now()};save();count();result()}
+function finish(cam){saved={a:ans.slice(),j:pick[8],n:meal,x:iss,cam:cam,t:Date.now()};save();count();result()}
 // report
 function areas(){return[0,1,2].map(function(k){var ix=[k,k+3,k+6],a=saved.a,hi=ix.filter(function(x){return a[x]===3})[0],lo=ix.reduce(function(p,x){return a[x]<a[p]?x:p});
  return{good:hi===undefined?"":S.fb[hi][0],tip:a[lo]===3?S.keep:lo===0&&a[0]===2?S.long:lo===8?S.job[saved.j]:S.fb[lo][1],
- said:(k===2&&saved.x[2].length?S.pre:"")+saved.x[k].slice().sort().map(function(n){return S.iss[k][n]}).join(", ")+(saved.x[k].length?".":"")+(k===0&&saved.x[0].indexOf(2)>=0&&saved.x[0].indexOf(3)>=0?" "+S.snore:"")+(k===2&&saved.x[2].length?" "+S.hurt:"")}})}
+ said:(k===1&&saved.n!=null?S.ml[saved.n]+(saved.x[1].length?" ":""):"")+(k===2&&saved.x[2].length?S.pre:"")+saved.x[k].slice().sort().map(function(n){return S.iss[k][n]}).join(", ")+(saved.x[k].length?".":"")+(k===0&&saved.x[0].indexOf(2)>=0&&saved.x[0].indexOf(3)>=0?" "+S.snore:"")+(k===2&&saved.x[2].length?" "+S.hurt:"")}})}
 // reference ranges [low, high, scale start, scale end]
 // depth: BioScout's healthy-adult band (src/assess.js). load: Glitsch 2022, 2.6 +- 0.4 BW; knee-implant studies about 2 to 3.
 // power: rising from a chair as fast as possible, mean +- SD at 18-29 years 6.6 +- 1.7 (men), 6.8 +- 1.4 (women), Campitelli et al., PMC10209912
@@ -175,8 +177,8 @@ $("cf").onsubmit=async function(e){e.preventDefault();var b=$("csend");b.disable
 function count(){if(location.protocol==="file:"||navigator.doNotTrack==="1")return;try{fetch("https://gfzqvaumziuiwfrwhhes.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_NxmiKUulD7hNH6CkUsEwIA_ki8EDWyC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:"check-done",source:"direct",device:matchMedia("(max-width:760px)").matches?"mobile":"desktop"})}).catch(function(){})}catch(e){}}
 // changing language reloads the page: keep the place and the answers for that one reload, in this tab only
 var F=["cs","cn","ce","ct","ht"];
-document.addEventListener("change",function(e){if(e.target.id!=="lang")return;try{sessionStorage.setItem("rgb_place",JSON.stringify({m:app.getAttribute("data-mode"),i:i,a:ans,p:pick,x:iss,k:area,y:scrollY,f:F.map(function(q){return $(q).value}),g:$("cg").checked,o:!$("cf").hidden}))}catch(x){}},true);
+document.addEventListener("change",function(e){if(e.target.id!=="lang")return;try{sessionStorage.setItem("rgb_place",JSON.stringify({m:app.getAttribute("data-mode"),i:i,a:ans,p:pick,n:meal,x:iss,y:scrollY,f:F.map(function(q){return $(q).value}),g:$("cg").checked,o:!$("cf").hidden}))}catch(x){}},true);
 var pl=null;try{pl=JSON.parse(sessionStorage.getItem("rgb_place"));sessionStorage.removeItem("rgb_place")}catch(e){}
-if(!pl)ask(true);else{ans=pl.a;pick=pl.p;iss=pl.x;i=pl.i;F.forEach(function(q,n){$(q).value=pl.f[n]});$("cg").checked=pl.g;$("cf").hidden=!pl.o;$("sport").setAttribute("aria-expanded",pl.o);
- if(pl.m==="result"&&saved){result();setTimeout(function(){window.scrollTo(0,pl.y)},50)}else if(pl.m==="quiz")ask(true);else{issues();show(pl.k);if(pl.m!=="issues")$("igo").onclick()}}
+if(!pl)ask(true);else{ans=pl.a;pick=pl.p;iss=pl.x;meal=pl.n;i=Math.min(pl.i,2);F.forEach(function(q,n){$(q).value=pl.f[n]});$("cg").checked=pl.g;$("cf").hidden=!pl.o;$("sport").setAttribute("aria-expanded",pl.o);
+ if(pl.m==="result"&&saved){result();setTimeout(function(){window.scrollTo(0,pl.y)},50)}else if(pl.m==="quiz")ask(true);else{issues();if(pl.m!=="issues")$("igo").onclick()}}
 })();

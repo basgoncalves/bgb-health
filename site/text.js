@@ -101,7 +101,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "How often do you eat meat, fish, eggs or beans?",
+    "How often do you eat something rich in protein?",
     [
      "Rarely",
      0
@@ -260,7 +260,7 @@ window.RGB_TEXT={
   "s": [
    [
     "Health assessment",
-    "Ten quick questions on sleep, nutrition and movement. It takes 2 minutes and ends with a report you can keep.",
+    "Quick questions on sleep, nutrition and movement. It takes 2 minutes and ends with a report you can keep.",
     "Start assessment"
    ],
    [
@@ -310,7 +310,7 @@ window.RGB_TEXT={
    ],
    [
     "You eat protein more than once a day.",
-    "Add eggs, fish, yoghurt or beans to one more meal."
+    "Add some protein to one more meal."
    ],
    [
     "You lift weights twice a week.",
@@ -332,11 +332,11 @@ window.RGB_TEXT={
   "long": "If you sleep long and still feel tired, mention it to a doctor.",
   "cam": "Camera check",
   "dl": "Download my report",
-  "bs": "Save to my BioScout profile",
+  "bs": "Track your week",
   "bsc": "Copy result link",
   "bsd": "Copied",
   "bse": "Select and copy this link:",
-  "bsp": "Opens BioScout with this result, and you choose the profile. If BioScout is on your home screen or another device, copy the link and paste it there under Physical assessment, Import. The link contains your answers, so share it only with people who may see them.",
+  "bsp": "Opens BioScout, our tracking app for training, meals and sleep, and takes this result with it. If BioScout is on your home screen or another device, copy the link and paste it there under Physical assessment, Import. The link contains your answers, so share it only with people who may see them.",
   "dling": "Preparing…",
   "dlerr": "The download didn't work. Try again.",
   "again": "Start again",
@@ -345,6 +345,20 @@ window.RGB_TEXT={
   "plan": "Your 7-day plan",
   "file": "RGB-Health-report",
   "tq": "Health assessment",
+  "mq": [
+   "How many meals do you have on a normal day?",
+   "One",
+   "Two",
+   "Three",
+   "Four or more"
+  ],
+  "ml": [
+   "One meal a day.",
+   "Two meals a day.",
+   "Three meals a day.",
+   "Four or more meals a day."
+  ],
+  "miss": "Pick an answer here.",
   "me": "YOU",
   "pro": {
    "h": "Are you a health professional?",
@@ -399,7 +413,7 @@ window.RGB_TEXT={
    "Plan easy days after the heaviest ones."
   ],
   "ih": "What bothers you most?",
-  "ip": "Go through the three areas and pick what fits.",
+  "ip": "Pick everything that fits, or nothing.",
   "go": "Continue",
   "said": "You mentioned",
   "iss": [
@@ -456,7 +470,7 @@ window.RGB_TEXT={
   "iah": "",
   "hurt": "Skip anything that hurts.",
   "slow": "Your phone was too slow to measure this.",
-  "ten": "10 of 10",
+  "ten": "4 of 4",
   "srct": "Reference values",
   "prot": "Protein",
   "rt": [
@@ -586,7 +600,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Com que frequência come carne, peixe, ovos ou feijão?",
+    "Com que frequência come algo rico em proteína?",
     [
      "Raramente",
      0
@@ -745,7 +759,7 @@ window.RGB_TEXT={
   "s": [
    [
     "Avaliação de saúde",
-    "Dez perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório para guardar.",
+    "Perguntas rápidas sobre sono, nutrição e movimento. Demora 2 minutos e termina com um relatório para guardar.",
     "Começar a avaliação"
    ],
    [
@@ -795,7 +809,7 @@ window.RGB_TEXT={
    ],
    [
     "Come proteína mais do que uma vez por dia.",
-    "Junte ovos, peixe, iogurte ou feijão a mais uma refeição."
+    "Junte alguma proteína a mais uma refeição."
    ],
    [
     "Levanta pesos duas vezes por semana.",
@@ -817,11 +831,11 @@ window.RGB_TEXT={
   "long": "Se dorme muito e continua com cansaço, fale com um médico.",
   "cam": "Teste com a câmara",
   "dl": "Descarregar o relatório",
-  "bs": "Guardar no meu perfil BioScout",
+  "bs": "Acompanhar a minha semana",
   "bsc": "Copiar link do resultado",
   "bsd": "Copiado",
   "bse": "Selecione e copie este link:",
-  "bsp": "Abre o BioScout com este resultado e escolhe o perfil. Se tem o BioScout no ecrã principal ou noutro dispositivo, copie o link e cole-o lá em Avaliação física, Importar. O link contém as suas respostas, por isso partilhe-o só com quem as pode ver.",
+  "bsp": "Abre o BioScout, a nossa aplicação para seguir treino, refeições e sono, e leva este resultado. Se tem o BioScout no ecrã principal ou noutro dispositivo, copie o link e cole-o lá em Avaliação física, Importar. O link contém as suas respostas, por isso partilhe-o só com quem as pode ver.",
   "dling": "A preparar…",
   "dlerr": "O download falhou. Tente de novo.",
   "again": "Recomeçar",
@@ -830,6 +844,20 @@ window.RGB_TEXT={
   "plan": "O seu plano de 7 dias",
   "file": "RGB-Health-relatorio",
   "tq": "Avaliação de saúde",
+  "mq": [
+   "Quantas refeições faz num dia normal?",
+   "Uma",
+   "Duas",
+   "Três",
+   "Quatro ou mais"
+  ],
+  "ml": [
+   "Uma refeição por dia.",
+   "Duas refeições por dia.",
+   "Três refeições por dia.",
+   "Quatro ou mais refeições por dia."
+  ],
+  "miss": "Escolha aqui uma resposta.",
   "me": "TU",
   "pro": {
    "h": "É profissional de saúde?",
@@ -884,7 +912,7 @@ window.RGB_TEXT={
    "Planeie dias leves depois dos mais pesados."
   ],
   "ih": "O que mais o incomoda?",
-  "ip": "Veja as três áreas e escolha o que se aplica.",
+  "ip": "Escolha tudo o que se aplica, ou nada.",
   "go": "Continuar",
   "said": "Referiu",
   "iss": [
@@ -941,7 +969,7 @@ window.RGB_TEXT={
   "iah": "",
   "hurt": "Salte tudo o que doer.",
   "slow": "O seu telemóvel foi demasiado lento para medir isto.",
-  "ten": "10 de 10",
+  "ten": "4 de 4",
   "srct": "Valores de referência",
   "prot": "Proteína",
   "rt": [
@@ -1071,7 +1099,7 @@ window.RGB_TEXT={
     ]
    ],
    [
-    "Wie oft essen Sie Fleisch, Fisch, Eier oder Bohnen?",
+    "Wie oft essen Sie etwas Eiweißreiches?",
     [
      "Selten",
      0
@@ -1230,7 +1258,7 @@ window.RGB_TEXT={
   "s": [
    [
     "Gesundheitscheck",
-    "Zehn kurze Fragen zu Schlaf, Ernährung und Bewegung. Das dauert 2 Minuten und endet mit einem Bericht zum Behalten.",
+    "Kurze Fragen zu Schlaf, Ernährung und Bewegung. Das dauert 2 Minuten und endet mit einem Bericht zum Behalten.",
     "Check starten"
    ],
    [
@@ -1280,7 +1308,7 @@ window.RGB_TEXT={
    ],
    [
     "Sie essen mehr als einmal am Tag Eiweiß.",
-    "Ergänzen Sie eine weitere Mahlzeit um Eier, Fisch, Joghurt oder Bohnen."
+    "Ergänzen Sie eine weitere Mahlzeit um etwas Eiweiß."
    ],
    [
     "Sie trainieren zweimal pro Woche mit Gewichten.",
@@ -1302,11 +1330,11 @@ window.RGB_TEXT={
   "long": "Wenn Sie lange schlafen und trotzdem müde sind, sprechen Sie es ärztlich an.",
   "cam": "Kameratest",
   "dl": "Bericht herunterladen",
-  "bs": "In meinem BioScout-Profil speichern",
+  "bs": "Meine Woche verfolgen",
   "bsc": "Ergebnis-Link kopieren",
   "bsd": "Kopiert",
   "bse": "Diesen Link markieren und kopieren:",
-  "bsp": "Öffnet BioScout mit diesem Ergebnis, dort wählen Sie das Profil. Liegt BioScout auf dem Startbildschirm oder einem anderen Gerät, kopieren Sie den Link und fügen ihn dort unter „Körperliche Testung“, „Importieren“ ein. Der Link enthält Ihre Antworten, also nur mit Personen teilen, die sie sehen dürfen.",
+  "bsp": "Öffnet BioScout, unsere App für Training, Mahlzeiten und Schlaf, und nimmt dieses Ergebnis mit. Liegt BioScout auf dem Startbildschirm oder einem anderen Gerät, kopieren Sie den Link und fügen ihn dort unter „Körperliche Testung“, „Importieren“ ein. Der Link enthält Ihre Antworten, also nur mit Personen teilen, die sie sehen dürfen.",
   "dling": "Wird vorbereitet…",
   "dlerr": "Der Download hat nicht geklappt. Bitte noch einmal versuchen.",
   "again": "Neu starten",
@@ -1315,6 +1343,20 @@ window.RGB_TEXT={
   "plan": "Ihr 7-Tage-Plan",
   "file": "RGB-Health-Bericht",
   "tq": "Gesundheitscheck",
+  "mq": [
+   "Wie viele Mahlzeiten essen Sie an einem normalen Tag?",
+   "Eine",
+   "Zwei",
+   "Drei",
+   "Vier oder mehr"
+  ],
+  "ml": [
+   "Eine Mahlzeit am Tag.",
+   "Zwei Mahlzeiten am Tag.",
+   "Drei Mahlzeiten am Tag.",
+   "Vier oder mehr Mahlzeiten am Tag."
+  ],
+  "miss": "Bitte hier eine Antwort wählen.",
   "me": "DU",
   "pro": {
    "h": "Arbeiten Sie im Gesundheitsbereich?",
@@ -1369,7 +1411,7 @@ window.RGB_TEXT={
    "Planen Sie nach den schwersten Tagen leichte ein."
   ],
   "ih": "Was stört Sie am meisten?",
-  "ip": "Gehen Sie die drei Bereiche durch und wählen Sie, was zutrifft.",
+  "ip": "Wählen Sie alles, was zutrifft, oder nichts.",
   "go": "Weiter",
   "said": "Sie haben genannt",
   "iss": [
@@ -1426,7 +1468,7 @@ window.RGB_TEXT={
   "iah": ": Schmerzen",
   "hurt": "Lassen Sie alles aus, was wehtut.",
   "slow": "Ihr Handy war dafür zu langsam.",
-  "ten": "10 von 10",
+  "ten": "4 von 4",
   "srct": "Referenzwerte",
   "prot": "Eiweiß",
   "rt": [
