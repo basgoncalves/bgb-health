@@ -8,6 +8,9 @@ try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.a&&o.a.length===9)saved=
 function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
 function sum(a){var s=[0,0,0];a.forEach(function(v,k){s[k%3]+=v});return s}
 function lit(a){glow(sum(a).map(function(v){return .1+.9*v/9}))}
+// while answering, every answer lights its circle a step, a better one a bigger step; the report shows the score alone
+function step(){var n=[0,0,0],s=sum(ans);ORD.forEach(function(o,k){n[k]=o.filter(done).length/o.length});glow(n.map(function(v,k){return .08+.52*v+.4*s[k]/9}))}
+function done(k){return k==="M"?meal!=null:pick[k]!=null}
 function glow(v){L.forEach(function(l,k){l.style.setProperty("--a",v[k])});$("me").style.color=.3*v[0]+.59*v[1]+.11*v[2]>.45?"#0c0d11":"#f4f5f7"}
 // one position for both the map and the colour: level scores sit in the middle, a stronger area pulls towards its circle
 var P=[[50,32],[32,63],[68,63]],C=[50,52.7];
@@ -24,19 +27,22 @@ function mode(m,f){app.setAttribute("data-mode",m);["quiz","issues","offer","cam
 var ORD=[[0,3,6],["M",4,1,7],[2,5,8]];
 function ask(first){var b=$("opts");$("num").textContent=(i+1)+" "+S.of+" 4";$("num").className="k"+i;$("qh").textContent=S.n[i];b.textContent="";b.className="k"+i;st.classList.remove("one");
  $("back").hidden=i===0;$("last").hidden=!(i===0&&saved);L.forEach(function(l){l.disabled=true;l.removeAttribute("aria-pressed")});
- ORD[i].forEach(function(k){var M=k==="M",q=M?S.mq:S.q[k],f=el("fieldset","qq"),d=el("div","qo"),m=el("p","miss");f.appendChild(el("legend","",q[0]));m.setAttribute("role","alert");
+ ORD[i].forEach(function(k){var M=k==="M",q=M?S.mq:S.q[k],f=el("fieldset","qq"),d=el("div","qo");f.appendChild(el("legend","",q[0]));
   q.slice(1).forEach(function(o,n){var l=el("label"),r=el("input");r.type="radio";r.name="q"+k;r.checked=(M?meal:pick[k])===n;
-   r.onchange=function(){if(M)meal=n;else{ans[k]=o[1];pick[k]=n}m.textContent="";lit(ans)};l.appendChild(r);l.appendChild(el("span","",M?o:o[0]));d.appendChild(l)});
-  f.appendChild(d);f.appendChild(m);b.appendChild(f)});
- lit(ans);mode("quiz",first?null:"qh")}
-$("qgo").onclick=function(){var no=[].filter.call($("opts").children,function(f){var x=!f.querySelector("input:checked");f.lastChild.textContent=x?S.miss:"";return x})[0];
- if(no){no.querySelector("input").focus({preventScroll:true});no.scrollIntoView({block:"center"});return}i++;i<3?ask():issues()};
+   r.onchange=function(){if(M)meal=n;else{ans[k]=o[1];pick[k]=n}step();next(true)};l.appendChild(r);l.appendChild(el("span","",M?o:o[0]));d.appendChild(l)});
+  f.appendChild(d);b.appendChild(f)});
+ step();next(false);mode("quiz",first?null:"qh")}
+// a question appears once the one before it is answered; the answered ones stay and can be changed
+function next(move){var open=true,neu=null,F=$("opts").children;ORD[i].forEach(function(k,n){if(open&&F[n].hidden)neu=F[n];if(open||!F[n].hidden)F[n].hidden=!open;if(!done(k))open=false});
+ if(open&&$("qgo").hidden)neu=$("qgo");$("qgo").hidden=!open;
+ if(move&&neu){neu.classList.add("neu");neu.scrollIntoView({block:neu.id?"end":"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+$("qgo").onclick=function(){i++;i<3?ask():issues()};
 $("back").onclick=function(){if(i>0){i--;ask()}};
 $("last").onclick=function(){result()};
 $("skip").onclick=function(){finish(null)};
 $("again").onclick=function(){ans=[];pick=[];meal=null;iss=[[],[],[]];i=0;ask()};
 // last page: what bothers you, all three areas together
-function issues(){st.classList.remove("one");var u=$("chips");u.textContent="";lit(ans);
+function issues(){st.classList.remove("one");var u=$("chips");u.textContent="";step();
  S.iss.forEach(function(list,k){var g=el("div","ig k"+k),h=el("h3","",S.n[k]),d=el("div","ic");h.id="ig"+k;g.setAttribute("role","group");g.setAttribute("aria-labelledby",h.id);g.appendChild(h);
   list.forEach(function(x,n){var b=el("button","chip",x);b.type="button";b.setAttribute("aria-pressed",iss[k].indexOf(n)>=0);
    b.onclick=function(){var p=iss[k].indexOf(n);p<0?iss[k].push(n):iss[k].splice(p,1);b.setAttribute("aria-pressed",p<0)};d.appendChild(b)});g.appendChild(d);u.appendChild(g)});
